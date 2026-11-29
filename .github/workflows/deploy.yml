@@ -20,11 +20,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      # Wrangler refuses to run on anything below Node 22.12, and the runner
+      # image still ships Node 20 by default. Node 22 is the version the
+      # OpenNext adapter and Wrangler are both tested against.
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm ci
