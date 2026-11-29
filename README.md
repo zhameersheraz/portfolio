@@ -3,22 +3,32 @@
 My personal site. Open-source security tools, hardware research, and small things
 I build while figuring out how computers actually work.
 
-Live: [portfolio.enjeanearz.workers.dev](https://portfolio.enjeanearz.workers.dev)
+Live: [zhameer.tampugao.workers.dev](https://zhameer.tampugao.workers.dev)
 
 ## What's on it
 
-- Home page with a typing role animation and a small 3D scene
-- About section with my photo and what I'm focused on right now
-- Project cards that pull live star, fork, and last-push stats from the GitHub API
-- A certifications grid (Cisco, IBM, HackerRank, Coursera, freeCodeCamp)
-- Contact form that sends to my email when an API key is configured, and logs to stdout otherwise
-- A small social bar with chips for GitHub, LinkedIn, esp32sec, and the CV
+- A home page built around the portrait, with a glitch layer and a binary field
+  sampled from the same image, both skipped under `prefers-reduced-motion`
+- An About page with the photo, what I am focused on, and how I work
+- A Projects grid where every card pulls live star, fork and last-push counts
+  from the GitHub API
+- A Certifications page with 21 certificates, each one linking to its issuer's
+  verification page
+- A contact form that delivers to my inbox when a provider key is configured,
+  and answers `502` rather than pretending a message went out when it is not
+- A footer with links to GitHub, LinkedIn, Facebook and email
+- A dark theme by default with a light theme and a toggle, both remembered
 
 ## Stack
 
-Next.js 15 (App Router) and TypeScript. Tailwind for styling. React Three Fiber
-for the 3D scene. The contact form, GitHub stats, and view counter all live in
-Next.js Route Handlers, so the backend is in the same project.
+TypeScript on Next.js 15 (App Router) with React 19. Tailwind for styling.
+The contact form, the GitHub stats and the view counter are Next.js Route
+Handlers, so the backend lives in the same project as the front end. It is
+deployed to Cloudflare Workers through the OpenNext adapter, which runs the
+Next.js app on Workers unchanged.
+
+The repository is 92% TypeScript by file. The only JavaScript is
+`eslint.config.mjs` and `postcss.config.mjs`.
 
 ## Run it locally
 
@@ -41,7 +51,7 @@ one provider key to deliver anything.
 | `RESEND_API_KEY` | Optional upgrade. Only works for real senders once you own a domain verified in Resend |
 | `CONTACT_FROM_EMAIL` | Resend only. The verified sender, e.g. `onboarding@yourdomain.com` |
 | `CONTACT_TO_EMAIL` | Resend only. Where messages land (usually your inbox) |
-| `GITHUB_TOKEN` | Bumps GitHub API rate limit from 60 to 5000 req/hr |
+| `GITHUB_TOKEN` | Bumps GitHub API rate limit from 60 to 5000 req/hr. An unscoped classic token is enough |
 | `NEXT_PUBLIC_SITE_URL` | Used for OG image and sitemap absolute URLs |
 
 If none are set the endpoint returns `502` and tells the visitor the form is not
@@ -62,31 +72,68 @@ All routes are rate-limited per IP.
 
 ## Deploy
 
-Live at [zhameer.tampugao.workers.dev](https://zhameer.tampugao.workers.dev).
-
 The site runs on **Cloudflare Workers**, not Pages. Pages only serves static
 assets and this app has four API routes, including a contact form that needs a
 Node runtime. The [OpenNext](https://opennext.js.org/cloudflare) adapter runs
 the Next.js app on Workers unchanged, so the route handlers, the shared
 `@/lib` imports and the whole build stay exactly as they are.
 
+### Push to deploy
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the worker
+and uploads it. Nothing to click.
+
+Two repository secrets are required, under Settings → Secrets and variables →
+Actions:
+
+| Secret | What it is |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token with Workers Scripts Edit and Workers KV Storage Edit for the account |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account id, `npx wrangler whoami` prints it |
+
+The workflow runs on Node 22. Wrangler refuses to start on anything below
+22.12, so the runner image's default Node 20 does not work.
+
+### Deploy by hand
+
 ```bash
 npm install
-npx wrangler login          # once
+npx wrangler login          # once, opens the browser
 npm run deploy              # build the worker and upload it
 npm run preview             # run it locally in wrangler before deploying
 ```
 
-Secrets live on the Worker, not in a file:
+`npm run deploy` runs `opennextjs-cloudflare build` and then
+`opennextjs-cloudflare deploy --upload-source-maps=false`. Source maps off is
+deliberate. With them on the bundle is about 39 MB and the upload times out.
+Without them it is 5.8 MB.
+
+### Secrets on the Worker
+
+The Formspree id and the GitHub token live on the Worker, not in a file:
 
 ```bash
 npx wrangler secret put FORMSPREE_FORM_ID
 npx wrangler secret put GITHUB_TOKEN
 ```
 
-The view counter uses a **KV namespace** named in `wrangler.jsonc`. It used to
-write to a file on disk, which survives neither a Vercel redeploy nor a Worker
-cold start, so the numbers reset on every deploy. KV persists.
+PowerShell will insert a byte order mark if you pipe a string straight into
+`wrangler secret put`, and the secret then arrives with a hidden U+FEFF in
+front of it. Formspree answers "Form not found". Stage the value in a file
+written without a BOM and pipe that instead:
+
+```powershell
+[System.IO.File]::WriteAllText("$env:TEMP\secret.txt", $value, (New-Object System.Text.UTF8Encoding($false)))
+cmd /c "type %TEMP%\secret.txt | npx wrangler secret put FORMSPREE_FORM_ID"
+```
+
+### The view counter
+
+It uses the **KV namespace** named in `wrangler.jsonc`. It used to write to a
+file on disk, which survives neither a redeploy nor a Worker cold start, so the
+numbers reset on every deploy. KV persists.
+
+### GitHub rate limits
 
 GitHub answers are cached in the Workers Cache API for thirty minutes. Without
 it every project card was a separate call to GitHub, eight calls per visitor,
@@ -95,18 +142,6 @@ site throttled itself.
 
 `npm run build` still produces a normal `next build` output, so the app still
 runs on any Node host if you ever want to move off Workers.
-
-Deploys from GitHub are automated. Pushing to `main` runs
-`.github/workflows/deploy.yml`, which builds the worker and uploads it. The
-workflow needs two repository secrets:
-
-| Secret | What it is |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token with Workers Scripts Edit and Workers KV Storage Edit for the account |
-| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account id, `wrangler whoami` prints it |
-
-The workflow runs on Node 22. Wrangler refuses to start on anything below
-22.12, so the runner image's default Node 20 does not work.
 
 ## License
 
