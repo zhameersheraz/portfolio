@@ -34,6 +34,12 @@ export function ThemeToggle() {
     } catch {
       /* private mode */
     }
+    // The open and close sweeps were written for this and nothing used them.
+    // A theme change is the one switch on the site that is a real change of
+    // state rather than a navigation, so it gets the two-tone answer.
+    void import("@/lib/sound").then((m) =>
+      m.playSound(next === "dark" ? "close" : "open"),
+    );
   };
 
   return (

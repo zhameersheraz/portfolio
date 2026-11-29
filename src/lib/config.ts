@@ -280,6 +280,19 @@ export type Cert = {
 
 export const CERTS: Cert[] = [
   {
+    id: "hicybercon-2026",
+    title: "HI Cyber Con 2026 - Participant and Solver",
+    issuer: "Hidden Investigations",
+    issued: "Oct 2026",
+    image: "/certs/hicybercon-2026.jpg",
+    // The QR on the certificate encodes C0SX with a zero. The printed serial
+    // renders it as COSX with a letter O, because the font makes the two
+    // nearly identical at that size. The zero is the real one, the
+    // verifier answers "VALID CERTIFICATE" for it and not for the letter.
+    link: "https://cert.hiddeninvestigations.net/verify?i=HICC26-FMNS-GTJ4-C0SX-CTKE&n=Zhameer%20Sheraz%20Tampugao",
+    aspect: 1.414,
+  },
+  {
     id: "cisco-intro-cybersecurity",
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
@@ -421,7 +434,7 @@ export const CERTS: Cert[] = [
     id: "esya-2026",
     title: "ESYA 2026 - 3rd place in the No AI bracket",
     issuer: "Esya Security Awareness",
-    issued: "2026",
+    issued: "Nov 2026",
     image: "/certs/esya-2026-achievement.png",
     aspect: 1.414,
   },
@@ -443,19 +456,6 @@ export const CERTS: Cert[] = [
     // verification page, so the card links there rather than to the image.
     link: "https://pointeroverflowctf.com/verify/POCTF-2026-02781",
     aspect: 1.294,
-  },
-  {
-    id: "hicybercon-2026",
-    title: "HI Cyber Con 2026 - Participant and Solver",
-    issuer: "Hidden Investigations",
-    issued: "Oct 2026",
-    image: "/certs/hicybercon-2026.jpg",
-    // The QR on the certificate encodes C0SX with a zero. The printed serial
-    // renders it as COSX with a letter O, because the font makes the two
-    // nearly identical at that size. The zero is the real one, the
-    // verifier answers "VALID CERTIFICATE" for it and not for the letter.
-    link: "https://cert.hiddeninvestigations.net/verify?i=HICC26-FMNS-GTJ4-C0SX-CTKE&n=Zhameer%20Sheraz%20Tampugao",
-    aspect: 1.414,
   },
 ] as const;
 

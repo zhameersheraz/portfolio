@@ -24,7 +24,22 @@
 export type SoundName = "hover" | "click" | "toggle" | "open" | "close";
 
 const KEY = "zham:sound";
-const MASTER = 0.22;
+
+/**
+ * The master level.
+ *
+ * It was 0.22 and every sound was scaled down by that on top of its own
+ * peak, which put the hover tick at an effective amplitude of 0.011, about
+ * minus 39 dBFS. That is below the noise floor of a laptop speaker, so the
+ * engine was running correctly, the context was running, the oscillators
+ * were starting, and the result was silence. Turning the sound on and
+ * hearing nothing is worse than not having the feature at all, because it
+ * reads as broken.
+ *
+ * 0.7 puts the tick at minus 27 dBFS, present but still a tick, and the
+ * click at minus 16 dBFS, which is where a UI thock belongs.
+ */
+const MASTER = 0.7;
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -167,25 +182,27 @@ export function playSound(name: SoundName) {
 
   switch (name) {
     case "hover":
-      // A switch tick. High, short, and barely there.
-      tone(c, out, "sine", 1750, 1500, 0.035, 0.05);
+      // A switch tick. High, short, and light, but above the floor.
+      tone(c, out, "sine", 1750, 1500, 0.035, 0.06);
       break;
     case "click":
       // A thock. A falling body plus a filtered transient on the front.
-      tone(c, out, "sine", 380, 190, 0.09, 0.14);
-      burst(c, out, 0.045, 0.05, 2200);
+      tone(c, out, "sine", 380, 190, 0.09, 0.22);
+      burst(c, out, 0.045, 0.09, 2200);
       break;
     case "toggle":
-      tone(c, out, "triangle", 620, 900, 0.07, 0.09);
-      tone(c, out, "triangle", 900, 1320, 0.08, 0.06, 0.05);
+      // The confirmation that sound is on. It has to be heard, otherwise
+      // the switch looks like it did nothing.
+      tone(c, out, "triangle", 620, 900, 0.07, 0.16);
+      tone(c, out, "triangle", 900, 1320, 0.08, 0.11, 0.05);
       break;
     case "open":
-      tone(c, out, "sine", 520, 780, 0.1, 0.07);
-      tone(c, out, "sine", 780, 1180, 0.11, 0.05, 0.07);
+      tone(c, out, "sine", 520, 780, 0.1, 0.13);
+      tone(c, out, "sine", 780, 1180, 0.11, 0.09, 0.07);
       break;
     case "close":
-      tone(c, out, "sine", 780, 520, 0.1, 0.06);
-      tone(c, out, "sine", 520, 320, 0.11, 0.04, 0.06);
+      tone(c, out, "sine", 780, 520, 0.1, 0.12);
+      tone(c, out, "sine", 520, 320, 0.11, 0.08, 0.06);
       break;
   }
 }
