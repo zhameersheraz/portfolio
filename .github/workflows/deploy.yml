@@ -1,0 +1,43 @@
+name: Deploy to Cloudflare Workers
+
+# The site runs on Cloudflare Workers, not Pages. Pages only serves static
+# assets and this app has four API routes, including a contact form that needs
+# a Node runtime. The OpenNext adapter runs the Next.js app on Workers
+# unchanged, so nothing about the build differs from a normal Next.js build.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-workers
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the worker
+        run: npm run build:cf
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      # The worker name, the KV namespace and the bindings all live in
+      # wrangler.jsonc, so nothing here needs to know them.
+      - name: Deploy
+        run: npx wrangler deploy --upload-source-maps=false
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

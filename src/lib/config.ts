@@ -417,6 +417,14 @@ export const CERTS: Cert[] = [
     aspect: 1.294,
   },
   {
+    id: "esya-2026",
+    title: "ESYA 2026 - 3rd place in the No AI bracket",
+    issuer: "Esya Security Awareness",
+    issued: "2026",
+    image: "/certs/esya-2026-achievement.png",
+    aspect: 1.414,
+  },
+  {
     id: "redreaper-2026",
     title: "RedReaper Qualification 2026 - Rank 182 of 369 globally",
     issuer: "Zeraxis",
