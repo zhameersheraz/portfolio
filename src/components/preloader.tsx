@@ -24,7 +24,12 @@ import { useEffect, useRef, useState } from "react";
 const KEY = "zham:intro-seen";
 const COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const MIN_MS = 900;
-const HARD_MS = 6000;
+/* Four seconds, counted from the navigation start rather than from hydration.
+   The old ceiling was six seconds counted from when this effect ran, so on a
+   slow connection the intro sat on top of the page for the whole hydration
+   delay plus the full six seconds after it, and it kept swallowing every
+   click the visitor made in the meantime. */
+const HARD_MS = 4000;
 
 type Phase = "playing" | "leaving" | "gone";
 
@@ -46,10 +51,7 @@ export function Preloader() {
       return;
     }
 
-    const started = performance.now();
-
-    let target = 0.12;
-    const bump = (to: number) => {
+    let target = 0.12;    const bump = (to: number) => {
       target = Math.max(target, to);
     };
 
@@ -79,7 +81,12 @@ export function Preloader() {
       progress.current += (target - progress.current) * 0.09;
       setPct(Math.round(progress.current * 100));
 
-      const elapsed = performance.now() - started;
+      // performance.now() is measured from the navigation start, not from when
+      // this effect ran. The ceiling used to be counted from hydration, which
+      // meant the overlay could sit on the page for the whole hydration delay
+      // on top of its own timeout, and it keeps pointer events the whole time
+      // it is up.
+      const elapsed = performance.now();
       const ready = target >= 0.92 || elapsed >= HARD_MS;
       if (ready && elapsed >= MIN_MS) {
         setPct(100);
