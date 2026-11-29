@@ -93,8 +93,20 @@ it every project card was a separate call to GitHub, eight calls per visitor,
 against a sixty an hour limit shared across Cloudflare's address range. The
 site throttled itself.
 
-`npm run build` still produces a normal `next build` output, so the Vercel
-deployment keeps working as a fallback.
+`npm run build` still produces a normal `next build` output, so the app still
+runs on any Node host if you ever want to move off Workers.
+
+Deploys from GitHub are automated. Pushing to `main` runs
+`.github/workflows/deploy.yml`, which builds the worker and uploads it. The
+workflow needs two repository secrets:
+
+| Secret | What it is |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token with Workers Scripts Edit and Workers KV Storage Edit for the account |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account id, `wrangler whoami` prints it |
+
+The workflow runs on Node 22. Wrangler refuses to start on anything below
+22.12, so the runner image's default Node 20 does not work.
 
 ## License
 
