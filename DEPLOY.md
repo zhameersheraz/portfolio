@@ -8,7 +8,7 @@ Node runtime. The [OpenNext](https://opennext.js.org/cloudflare) adapter runs
 the Next.js app on Workers unchanged, so the route handlers, the shared
 `@/lib` imports and the whole build stay exactly as they are.
 
-Live at [portfolio.zhameertampugao.workers.dev](https://portfolio.zhameertampugao.workers.dev).
+Live at [zhameer.tampugao.workers.dev](https://zhameer.tampugao.workers.dev).
 
 ### Push to deploy (the normal path)
 

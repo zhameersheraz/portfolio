@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { SITE } from "@/lib/config";
+import { CERTS, SITE, STATS } from "@/lib/config";
 import { HeroStage } from "@/components/hero-stage";
 import { Reveal } from "@/components/reveal";
 
@@ -94,15 +94,18 @@ export function Hero() {
               <div>
                 <dd className="text-sm text-muted-foreground">
                   <span className="text-display-sm text-base text-foreground">
-                    30
+                    {STATS.repos}
                   </span>{" "}
                   public repos
                 </dd>
               </div>
+              {/* Counted from the list, not typed in. It was hardcoded at 19
+                  while the grid held 20, so the page quietly disagreed with
+                  itself the moment a certificate was added. */}
               <div>
                 <dd className="text-sm text-muted-foreground">
                   <span className="text-display-sm text-base text-foreground">
-                    19
+                    {CERTS.length}
                   </span>{" "}
                   certifications
                 </dd>

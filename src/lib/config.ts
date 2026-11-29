@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Site config: single source of truth for personal info, links, projects.
  * Edit here, not in components.
  */
@@ -18,7 +18,7 @@ export const SITE = {
     "Computer Science student. CTF writeups, pentesting notes, and small things I have built while figuring out how computers actually work.",
   location: "Philippines",
   email: "zhameersheraztampugao@gmail.com",
-  url: "https://portfolio.zhameertampugao.workers.dev",
+  url: "https://zhameer.tampugao.workers.dev",
 } as const;
 
 export const SOCIAL = [
@@ -159,7 +159,7 @@ export const PROJECTS = [
     title: "Trash Sorter - AI waste classifier",
     repo: "zhameersheraz/trash-sorter",
     href: "https://github.com/zhameersheraz/trash-sorter",
-    demo: "https://trash-sorter.zhameertampugao.workers.dev/",
+    demo: "https://trash-sorter.tampugao.workers.dev/",
     demoLabel: "Live Demo",
     summary:
       "Landfills cost local governments P17 to P46 million a day and most households do not segregate at source. A Teachable Machine classifier sorts a piece of waste into recycling, compost or general from the camera, with a confidence score for every class. Runs on the device, no server, no account.",
@@ -444,6 +444,19 @@ export const CERTS: Cert[] = [
     link: "https://pointeroverflowctf.com/verify/POCTF-2026-02781",
     aspect: 1.294,
   },
+  {
+    id: "hicybercon-2026",
+    title: "HI Cyber Con 2026 - Participant and Solver",
+    issuer: "Hidden Investigations",
+    issued: "Oct 2026",
+    image: "/certs/hicybercon-2026.jpg",
+    // The QR on the certificate encodes C0SX with a zero. The printed serial
+    // renders it as COSX with a letter O, because the font makes the two
+    // nearly identical at that size. The zero is the real one, the
+    // verifier answers "VALID CERTIFICATE" for it and not for the letter.
+    link: "https://cert.hiddeninvestigations.net/verify?i=HICC26-FMNS-GTJ4-C0SX-CTKE&n=Zhameer%20Sheraz%20Tampugao",
+    aspect: 1.414,
+  },
 ] as const;
 
 export type Competition = {
@@ -568,7 +581,7 @@ export const VALUE: ValueCase[] = [
     who: "Households that pay for a garbage service they do not get value out of.",
     repo: "zhameersheraz/trash-sorter",
     href: "https://github.com/zhameersheraz/trash-sorter",
-    demo: "https://trash-sorter.zhameertampugao.workers.dev/",
+    demo: "https://trash-sorter.tampugao.workers.dev/",
     source: {
       label: "World Bank / COA",
       href: "https://www.coa.gov.ph/download/5699/solid-waste-management-program/74286/solid-waste-management-program-pao-2023-01.pdf",

@@ -62,7 +62,7 @@ All routes are rate-limited per IP.
 
 ## Deploy
 
-Live at [portfolio.zhameertampugao.workers.dev](https://portfolio.zhameertampugao.workers.dev).
+Live at [zhameer.tampugao.workers.dev](https://zhameer.tampugao.workers.dev).
 
 The site runs on **Cloudflare Workers**, not Pages. Pages only serves static
 assets and this app has four API routes, including a contact form that needs a

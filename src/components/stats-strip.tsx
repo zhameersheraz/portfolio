@@ -1,10 +1,14 @@
 import { Github, Award, Shield, Trophy } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { CERTS, STATS } from "@/lib/config";
 
-const STATS = [
+// Counted from the data, not typed in. The certification count was hardcoded
+// at 19 while the grid held 20, so it lied silently every time a certificate
+// was added and nobody remembered to edit it.
+const CARDS = [
   { icon: Trophy, value: "2x", label: "Championships" },
-  { icon: Github, value: "30", label: "Public repos" },
-  { icon: Award, value: "19", label: "Certifications" },
+  { icon: Github, value: String(STATS.repos), label: "Public repos" },
+  { icon: Award, value: String(CERTS.length), label: "Certifications" },
   { icon: Shield, value: "1,600+", label: "CTF challenges solved" },
 ];
 
@@ -27,7 +31,7 @@ export function StatsStrip() {
       </Reveal>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {STATS.map(({ icon: Icon, value, label }, i) => (
+        {CARDS.map(({ icon: Icon, value, label }, i) => (
           <Reveal key={label} delay={i * 90}>
             <div className="panel flex h-full flex-col gap-4 p-7">
               <Icon className="h-5 w-5 shrink-0 text-accent" aria-hidden />
