@@ -71,13 +71,13 @@ function ProjectCard({
   const views = useViews(project.slug);
 
   return (
-    <article className="panel panel-hover group relative flex h-full flex-col overflow-hidden">
+    <article className="panel panel-hover group relative flex h-full flex-col bracket-corner">
       {"art" in project && project.art ? (
         // The thumbnail. A 16 by 10 crop of the screenshot, sized so eight of
         // them sit on one screen. The hairline matters: two of the
         // screenshots have a white background of their own, and without a
         // rule they ran straight into the card and read as no image at all.
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-border/70 bg-secondary">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-t-lg border-b border-border/70 bg-secondary">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={project.art as string}

@@ -39,7 +39,7 @@ export function Value() {
       <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {VALUE.map((v, i) => (
           <Reveal key={v.id} delay={i * 90}>
-            <article className="panel flex h-full flex-col p-7">
+            <article className="panel bracket-corner flex h-full flex-col p-7">
               {/* The number, large. Everything else on the card is sized
                   down from here, so the eye lands on the cost first. */}
               <p className="font-display text-[2.6rem] font-medium leading-none tracking-[-0.05em] text-foreground">
@@ -99,7 +99,7 @@ export function Value() {
                     href={v.source.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-auto text-muted-foreground underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground"
+                    className="ml-auto text-muted-foreground underline decoration-dotted underline-offset-4 transition-colors hover:text-accent"
                   >
                     {v.source.label}
                   </a>
@@ -112,7 +112,7 @@ export function Value() {
         {/* The offer. The section would otherwise end on a list of problems
             with nothing said about what to do about them. */}
         <Reveal delay={VALUE.length * 90}>
-          <article className="panel flex h-full flex-col p-7">
+          <article className="panel bracket-corner flex h-full flex-col p-7">
             <p className="font-display text-[2.6rem] font-medium leading-none tracking-[-0.05em] text-foreground">
               0
             </p>

@@ -17,17 +17,17 @@ import { Reveal } from "@/components/reveal";
  */
 export function Certs() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {CERTS.map((cert, i) => (
         <Reveal key={cert.id} className="h-full" delay={Math.min(i, 5) * 40}>
           <a
             href={cert.link ?? cert.image}
             target="_blank"
             rel="noreferrer"
-            className="panel panel-hover group block h-full overflow-hidden"
+            className="panel panel-hover group block h-full bracket-corner"
           >
           <div
-            className="relative w-full overflow-hidden bg-foreground/5"
+            className="relative w-full overflow-hidden rounded-t-lg bg-foreground/5"
             style={{ aspectRatio: cert.aspect ?? 4 / 3 }}
           >
             <Image
@@ -54,7 +54,7 @@ export function Certs() {
               <span>{cert.issuer}</span>
               <span className="font-mono">{cert.issued}</span>
             </div>
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors group-hover:text-foreground">
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors group-hover:text-foreground">
               Verify ↗
             </p>
           </div>

@@ -539,9 +539,9 @@ export const VALUE: ValueCase[] = [
     statNote: "of Philippine ube production lost since 2010",
     title: "UbiMap",
     problem:
-      "National ube output fell from 21,906 MT to 12,483 MT and the area planted halved to 2,367 hectares, while farmgate prices rose from under P50 to P80 to P250 per kilo. High prices pushed farmers to sell every tuber, so nothing was left to replant and the next season starts smaller.",
+      "National ube output fell from 21,906 MT to 12,483 MT and the area planted halved, while farmgate prices rose from under P50 to P250 a kilo. High prices pushed farmers to sell every tuber, so nothing was left to replant.",
     build:
-      "NASA MODIS imagery over the farmer's own field, scored for ube suitability cell by cell, then at least three rotation strategies compared against the one already in use. Answers in Bisaya, Filipino or English.",
+      "NASA MODIS imagery over the farmer's own field, scored for ube suitability cell by cell. Answers in Bisaya, Filipino or English.",
     who: "Smallholder farmers in Zamboanga del Sur, and the people who buy from them.",
     repo: "zhameersheraz/ubimap",
     href: "https://github.com/zhameersheraz/ubimap",
@@ -557,9 +557,9 @@ export const VALUE: ValueCase[] = [
     statNote: "in fire damage across the Philippines in 2024",
     title: "AQUASCOUT",
     problem:
-      "18,217 fire incidents were recorded in 2024, up 11.2% on the year, and 7,561 of them were residential. Broken smoke detectors are a listed cause, and a working alarm in a burning room still does not tell anyone where you are.",
+      "18,217 fire incidents were recorded in 2024, up 11.2% on the year, and 7,561 of them were residential. A working alarm in a burning room still does not tell anyone where you are.",
     build:
-      "A 3.3 MB YOLOv8 model running on the phone's own camera. It texts your emergency contact with a GPS pin the moment smoke or flame appears, uploads nothing, and still works with no signal.",
+      "A 3.3 MB YOLOv8 model running on the phone's own camera. It texts your emergency contact with a GPS pin, uploads nothing, and works with no signal.",
     who: "Households and small shops that cannot afford a monitored alarm system.",
     repo: "zhameersheraz/aquascout-site",
     href: "https://github.com/zhameersheraz/aquascout-site",
@@ -575,9 +575,9 @@ export const VALUE: ValueCase[] = [
     statNote: "of solid waste produced by the Philippines every day",
     title: "Trash Sorter",
     problem:
-      "Local government units have accumulated P47.997 billion for solid waste programmes, yet only a fraction of households segregate at source and landfills cost P17 to P46 million a day. Uncollected recyclables are paid for twice, once by the household and once by the city.",
+      "Local government units have accumulated P47.997 billion for solid waste programmes, yet only a fraction of households segregate at source, and landfills cost P17 to P46 million a day.",
     build:
-      "A Teachable Machine classifier that sorts a piece of waste into recycling, compost or general from the camera, with a confidence score for every class. Runs entirely on the device, no server, no account.",
+      "A Teachable Machine classifier that sorts a piece of waste into recycling, compost or general from the camera. Runs on the device, no server, no account.",
     who: "Households that pay for a garbage service they do not get value out of.",
     repo: "zhameersheraz/trash-sorter",
     href: "https://github.com/zhameersheraz/trash-sorter",
@@ -593,9 +593,9 @@ export const VALUE: ValueCase[] = [
     statNote: "restaurant orders goes out with a mistake",
     title: "Kitchen Display System",
     problem:
-      "Order accuracy sits at 85 to 89% even at chains that audit it. A single wrong order costs P18 to P30 in thrown food, remake labour and refunds, which is roughly P9,000 a month for a 20 table kitchen running a 5% error rate.",
+      "Order accuracy sits at 85 to 89% even at chains that audit it. A wrong order costs P18 to P30 in thrown food, remake labour and refunds, roughly P9,000 a month for a 20 table kitchen.",
     build:
-      "Orders move from counter to kitchen to table over a live socket, with server, kitchen and admin roles, thermal ticket printing, and migrations that repair themselves. Nobody has to read a handwritten note out loud.",
+      "Orders move from counter to kitchen to table over a live socket, with server, kitchen and admin roles. Nobody has to read a handwritten note out loud.",
     who: "Independent restaurants and canteens running on paper tickets.",
     repo: "zhameersheraz/kds-app",
     href: "https://github.com/zhameersheraz/kds-app",
@@ -611,9 +611,9 @@ export const VALUE: ValueCase[] = [
     statNote: "average cost of one IoT security incident",
     title: "esp32sec",
     problem:
-      "Unpatched firmware is behind 60% of IoT breaches and over half of deployed devices carry a critical exploitable vulnerability. In the UK it is now a legal matter, with penalties of up to GBP 10 million or 4% of worldwide revenue.",
+      "Unpatched firmware is behind 60% of IoT breaches and over half of deployed devices carry a critical exploitable vulnerability. In the UK it is now a legal matter, up to GBP 10 million or 4% of worldwide revenue.",
     build:
-      "An open source toolkit for firmware analysis on the hardware itself: flash dumping over UART, a boot and runtime UART sniffer, a partition table parser, a firmware inspector and a secure boot and flash encryption check.",
+      "An open source toolkit for firmware analysis on the hardware itself: flash dumping over UART, a UART sniffer, a partition parser, a firmware inspector and a secure boot and flash encryption check.",
     who: "Small hardware vendors shipping connected devices with no security review.",
     repo: "zhameersheraz/esp32sec",
     href: "https://github.com/zhameersheraz/esp32sec",

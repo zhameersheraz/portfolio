@@ -16,7 +16,7 @@ export default function CertificationsPage() {
         index="01"
         label="Certifications"
         title="Courses, roles and competitions"
-        description="Course completions, role certifications and competition certificates. Zeraxis placed 182nd of 369 worldwide, and third in the No AI bracket at ESYA 2026."
+        description="Course completions, role certifications and competition certificates, each card linking to its verification page."
       />
       <div className="mt-10">
         <Certs />
