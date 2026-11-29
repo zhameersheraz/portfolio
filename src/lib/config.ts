@@ -280,19 +280,6 @@ export type Cert = {
 
 export const CERTS: Cert[] = [
   {
-    id: "hicybercon-2026",
-    title: "HI Cyber Con 2026 - Participant and Solver",
-    issuer: "Hidden Investigations",
-    issued: "Oct 2026",
-    image: "/certs/hicybercon-2026.jpg",
-    // The QR on the certificate encodes C0SX with a zero. The printed serial
-    // renders it as COSX with a letter O, because the font makes the two
-    // nearly identical at that size. The zero is the real one, the
-    // verifier answers "VALID CERTIFICATE" for it and not for the letter.
-    link: "https://cert.hiddeninvestigations.net/verify?i=HICC26-FMNS-GTJ4-C0SX-CTKE&n=Zhameer%20Sheraz%20Tampugao",
-    aspect: 1.414,
-  },
-  {
     id: "cisco-intro-cybersecurity",
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
@@ -429,6 +416,19 @@ export const CERTS: Cert[] = [
     image: "/certs/coursera-wave-accessibility.png",
     link: "https://coursera.org/verify/CNTSYOHMAVPO",
     aspect: 1.294,
+  },
+  {
+    id: "hicybercon-2026",
+    title: "HI Cyber Con 2026 - Participant and Solver",
+    issuer: "Hidden Investigations",
+    issued: "Oct 2026",
+    image: "/certs/hicybercon-2026.jpg",
+    // The QR on the certificate encodes C0SX with a zero. The printed serial
+    // renders it as COSX with a letter O, because the font makes the two
+    // nearly identical at that size. The zero is the real one, the
+    // verifier answers "VALID CERTIFICATE" for it and not for the letter.
+    link: "https://cert.hiddeninvestigations.net/verify?i=HICC26-FMNS-GTJ4-C0SX-CTKE&n=Zhameer%20Sheraz%20Tampugao",
+    aspect: 1.414,
   },
   {
     id: "esya-2026",
