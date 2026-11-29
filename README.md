@@ -27,8 +27,9 @@ Handlers, so the backend lives in the same project as the front end. It is
 deployed to Cloudflare Workers through the OpenNext adapter, which runs the
 Next.js app on Workers unchanged.
 
-The repository is 92% TypeScript by file. The only JavaScript is
-`eslint.config.mjs` and `postcss.config.mjs`.
+GitHub counts the repository as 92.9% TypeScript, 6.8% CSS and 0.3%
+JavaScript. The only JavaScript is `eslint.config.mjs` and
+`postcss.config.mjs`.
 
 ## Run it locally
 
