@@ -44,7 +44,7 @@ export function SocialChips() {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-foreground/[0.04] px-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-foreground/25 hover:text-foreground"
+            className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-foreground/[0.04] px-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-0.5 hover:border-foreground/25 hover:text-foreground active:scale-[0.97]"
           >
             <Icon className="h-3.5 w-3.5 transition-colors group-hover:text-accent" />
             <span>{label}</span>

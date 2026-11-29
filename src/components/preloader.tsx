@@ -153,7 +153,7 @@ export function Preloader() {
       <div
         className={[
           "relative flex h-full flex-col items-center justify-center px-6",
-          "transition-all duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
           leaving ? "scale-[1.05] opacity-0" : "scale-100 opacity-100",
         ].join(" ")}
       >

@@ -12,6 +12,7 @@ export default function CertificationsPage() {
   return (
     <div className="container-wide pt-28 pb-24">
       <SectionHeader
+        immediate
         index="01"
         label="Certifications"
         title="Courses, roles and competitions"

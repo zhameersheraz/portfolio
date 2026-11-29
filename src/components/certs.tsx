@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { CERTS } from "@/lib/config";
+import { Reveal } from "@/components/reveal";
 
 /**
  * The certifications grid.
@@ -17,14 +18,14 @@ import { CERTS } from "@/lib/config";
 export function Certs() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {CERTS.map((cert) => (
-        <a
-          key={cert.id}
-          href={cert.link ?? cert.image}
-          target="_blank"
-          rel="noreferrer"
-          className="panel panel-hover group block overflow-hidden"
-        >
+      {CERTS.map((cert, i) => (
+        <Reveal key={cert.id} className="h-full" delay={Math.min(i, 5) * 40}>
+          <a
+            href={cert.link ?? cert.image}
+            target="_blank"
+            rel="noreferrer"
+            className="panel panel-hover group block h-full overflow-hidden"
+          >
           <div
             className="relative w-full overflow-hidden bg-foreground/5"
             style={{ aspectRatio: cert.aspect ?? 4 / 3 }}
@@ -57,7 +58,8 @@ export function Certs() {
               Verify ↗
             </p>
           </div>
-        </a>
+          </a>
+        </Reveal>
       ))}
     </div>
   );

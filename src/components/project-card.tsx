@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Star, GitFork, Eye, ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/about";
+import { Reveal } from "@/components/reveal";
 import { PROJECTS } from "@/lib/config";
 import { formatNumber, cn } from "@/lib/utils";
 
@@ -70,7 +71,7 @@ function ProjectCard({
   const views = useViews(project.slug);
 
   return (
-    <article className="panel panel-hover group relative flex flex-col overflow-hidden">
+    <article className="panel panel-hover group relative flex h-full flex-col overflow-hidden">
       {"art" in project && project.art ? (
         // The thumbnail. A 16 by 10 crop of the screenshot, sized so eight of
         // them sit on one screen. The hairline matters: two of the
@@ -201,7 +202,9 @@ export function Projects({ bare = false }: { bare?: boolean }) {
         }
       >
         {visible.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
+          <Reveal key={project.slug} className="h-full" delay={Math.min(i, 4) * 60}>
+            <ProjectCard project={project} index={i} />
+          </Reveal>
         ))}
       </div>
 

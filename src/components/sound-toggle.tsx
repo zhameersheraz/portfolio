@@ -38,7 +38,7 @@ export function SoundToggle() {
       aria-pressed={on}
       aria-label={on ? "Turn interface sounds off" : "Turn interface sounds on"}
       title={on ? "Sounds on" : "Sounds off"}
-      className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+      className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-[transform,color] duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:text-foreground active:scale-[0.92]"
     >
       <span className="relative block h-4 w-4">
         <Volume2

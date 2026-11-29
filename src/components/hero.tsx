@@ -69,14 +69,14 @@ export function Hero() {
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 <Link
                   href="/projects"
-                  className="group inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                  className="group inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:opacity-90 active:scale-[0.97]"
                 >
                   See projects
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-[transform,background-color,border-color] duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:bg-secondary active:scale-[0.97]"
                 >
                   Get in touch
                 </Link>

@@ -44,6 +44,15 @@
     --shadow: 30 25% 18%;
 
     --radius: 0.625rem;
+
+    /* One easing curve for every piece of motion on the site. It was
+       written out longhand in a dozen places, which meant a change would
+       have to be found and edited a dozen times. One token, one curve. */
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    /* Press feedback runs on its own, shorter clock. A press is answered
+       in the same gesture, so it cannot afford the reveal curve's 350ms. */
+    --press: 150ms;
   }
 
   .dark {
@@ -250,6 +259,14 @@
       0 2px 4px hsl(var(--shadow) / 0.06),
       0 28px 56px -26px hsl(var(--shadow) / 0.34);
   }
+  /* The press. A card that lifts on hover but gives nothing back when it is
+     clicked feels like a link that did not work. The card compresses a
+     percent, which is small enough to read as a response and large enough
+     to feel like one. */
+  .panel-hover:active {
+    transform: translateY(-2px) scale(0.99);
+    transition-duration: var(--press);
+  }
 
   /* Utility face for paths, tool names, captured output. */
   .text-mono {
@@ -367,10 +384,20 @@ html.has-custom-cursor [contenteditable="true"] {
   margin: -1px 0 0 -1px;
   background: hsl(var(--foreground));
   border-radius: 9999px;
-  transition:
-    width 0.24s cubic-bezier(0.22, 0.61, 0.36, 1),
-    height 0.24s cubic-bezier(0.22, 0.61, 0.36, 1),
-    margin 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* No transition on width, height or margin. Those are layout properties,
+     and animating them re-measures the element on every frame of the
+     pointer move, which is the single most frequent thing that happens on
+     this page. Nothing ever changed the size of this dot, so the three
+     transitions bought nothing and cost a layout pass each. */
+  transition: transform var(--press) var(--ease-out);
+  will-change: transform;
+}
+
+/* Over something pressable the dot opens up into a small ring. Same
+   information the spinning brackets give, but on the point itself, and
+   it costs a transform rather than a re-measure. */
+.cursor-pos.active .cursor-core {
+  transform: scale(3);
 }
 
 /* Over something pressable the frame turns. It spins slowly and

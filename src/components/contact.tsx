@@ -25,7 +25,7 @@ type Status =
   | { kind: "ok" }
   | { kind: "error"; message: string };
 
-export function Contact() {
+export function Contact({ immediate = false }: { immediate?: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   const {
@@ -66,6 +66,7 @@ export function Contact() {
   return (
     <section id="contact" className="container-wide section-pad">
       <SectionHeader
+        immediate={immediate}
         index="05"
         label="Contact"
         title="Get in touch"
@@ -164,7 +165,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={isSubmitting || status.kind === "sending"}
-              className="group inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="group inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:opacity-90 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {status.kind === "sending" ? (
                 <>

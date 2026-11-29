@@ -50,7 +50,7 @@ const HOW = [
 export function About() {
   return (
     <section id="about" className="container-wide section-pad">
-      <SectionHeader index="01" label="About" title="Who I am" description="A short version, in case the long version scrolls past you." />
+      <SectionHeader immediate index="01" label="About" title="Who I am" description="A short version, in case the long version scrolls past you." />
       <div className="panel relative mt-10 grid gap-8 p-7 md:grid-cols-[auto_1fr] md:gap-12 md:p-10 bracket-corner">
         <div className="relative mx-auto flex flex-col items-center md:mx-0 md:items-start">
           {/* No blurred glow behind this and no ring on it. Both were drawing
@@ -75,16 +75,18 @@ export function About() {
         </div>
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {HIGHLIGHTS.map(({ icon: Icon, title, body }) => (
-          <div key={title} className="panel panel-hover p-6">
-            <Icon className="h-5 w-5 text-foreground" />
-            <h3 className="mt-3 text-sm font-semibold">{title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
-          </div>
+        {HIGHLIGHTS.map(({ icon: Icon, title, body }, i) => (
+          <Reveal key={title} delay={i * 70}>
+            <div className="panel panel-hover h-full p-6">
+              <Icon className="h-5 w-5 text-foreground" />
+              <h3 className="mt-3 text-sm font-semibold">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
+            </div>
+          </Reveal>
         ))}
       </div>
 
-      <div className="mt-12">
+      <Reveal className="mt-12">
         <div className="flex items-center gap-2 text-mono text-muted-foreground">
           <Terminal className="h-3.5 w-3.5 text-accent" />
           <span className="text-accent">02</span>
@@ -93,25 +95,27 @@ export function About() {
         </div>
         <h3 className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">The same four steps every time</h3>
         <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">Whether the client is a restaurant owner or a hardware vendor, this is the shape of the work.</p>
+      </Reveal>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {HOW.map((h) => (
-            <div key={h.step} className="panel panel-hover p-6">
-              <span className="font-mono text-xs text-accent">{h.step}</span>
-              <h4 className="mt-3 text-sm font-semibold">{h.title}</h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{h.body}</p>
-            </div>
+          {HOW.map((h, i) => (
+            <Reveal key={h.step} delay={i * 70}>
+              <div className="panel panel-hover h-full p-6">
+                <span className="font-mono text-xs text-accent">{h.step}</span>
+                <h4 className="mt-3 text-sm font-semibold">{h.title}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{h.body}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
-      </div>
 
     </section>
   );
 }
 
-export function SectionHeader({ index, label, title, description }: { index: string; label: string; title: string; description?: string }) {
+export function SectionHeader({ index, label, title, description, immediate = false }: { index: string; label: string; title: string; description?: string; immediate?: boolean }) {
   return (
-    <Reveal className="flex flex-col gap-2">
+    <Reveal immediate={immediate} className="flex flex-col gap-2">
       <div className="flex items-center gap-3 text-mono text-muted-foreground">
         <span className="text-accent">{index}</span><span>·</span><span className="uppercase tracking-[0.14em]">{label}</span>
       </div>

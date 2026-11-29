@@ -48,7 +48,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       title={theme === "dark" ? "Light" : "Dark"}
-      className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+      className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-[transform,color] duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:text-foreground active:scale-[0.92]"
     >
       {/* Both glyphs are mounted and cross-faded so the icon does not pop when
           the theme changes. Before hydration the button is invisible, which is

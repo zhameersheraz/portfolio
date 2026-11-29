@@ -161,7 +161,7 @@ export function Value() {
               </p>
               <a
                 href="/contact"
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-background transition-opacity hover:opacity-90"
+                className="mt-3 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-background transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:opacity-90 active:scale-[0.97]"
               >
                 Start here
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
