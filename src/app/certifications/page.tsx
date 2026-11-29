@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { Certs } from "@/components/certs";
+import { SectionHeader } from "@/components/about";
+
+export const metadata: Metadata = {
+  title: "Certifications",
+  description:
+    "Course completions, role certifications and competition certificates, each linking to its verification page.",
+};
+
+export default function CertificationsPage() {
+  return (
+    <div className="container-wide pt-28 pb-24">
+      <SectionHeader
+        index="01"
+        label="Certifications"
+        title="Courses, roles and competitions"
+        description="Course completions, role certifications and a competition certificate. Every card links to its verification page."
+      />
+      <div className="mt-10">
+        <Certs />
+      </div>
+    </div>
+  );
+}

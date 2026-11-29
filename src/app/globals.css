@@ -43,7 +43,7 @@
        separates a considered surface from a bordered box. */
     --shadow: 30 25% 18%;
 
-    --radius: 1.25rem;
+    --radius: 0.625rem;
   }
 
   .dark {
@@ -68,10 +68,10 @@
     --muted: 222 13% 12%;
     --muted-foreground: 220 8% 62%;
 
-    /* Amber, not the light theme's near-black. A dark page needs one signal
-       colour or everything reads as grey soup, and amber is the colour the
-       ESP32 hardware in the project art actually is. */
-    --accent: 30 95% 58%;
+    /* Cyan, not the light theme's near-black. A dark page needs one signal
+       colour or everything reads as grey soup, and cyan is the one that
+       survives both themes without going neon. */
+    --accent: 188 94% 52%;
     --accent-foreground: 222 20% 5%;
 
     --destructive: 0 63% 52%;
@@ -79,7 +79,7 @@
 
     --border: 220 10% 15%;
     --input: 220 10% 15%;
-    --ring: 30 95% 58%;
+    --ring: 188 94% 52%;
 
     --shadow: 220 60% 1%;
   }
@@ -233,7 +233,7 @@
      edge reads as lit, and a wide diffuse one so the card sits above the page.
      No border, because a border is the cheap way to draw a box. */
   .panel {
-    @apply rounded-2xl bg-card;
+    @apply rounded-lg bg-card;
     box-shadow:
       0 1px 2px hsl(var(--shadow) / 0.05),
       0 18px 40px -22px hsl(var(--shadow) / 0.28);

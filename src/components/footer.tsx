@@ -36,7 +36,7 @@ export function Footer() {
             © {year} {SITE.name}
           </p>
           <p className="font-mono uppercase tracking-wider">
-            Built with Next.js · Hosted on Vercel
+            Built with Next.js · Hosted on Cloudflare Workers
           </p>
         </div>
       </div>

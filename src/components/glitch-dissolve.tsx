@@ -48,18 +48,18 @@ const SAMPLE_W = 520;
  * colder to catch.
  *
  * Two sets, because the same block that reads as light on a dark page reads
- * as nothing on a light one. On paper the tones go to ink, burnt amber and a
+ * as nothing on a light one. On paper the tones go to ink, deep cyan and a
  * deep blue instead.
  */
 const DARK_PALETTE = [
   "rgba(232, 236, 244",  // paper
-  "rgba(255, 170, 70",   // amber, the brand colour
+  "rgba(18, 217, 248",   // cyan, the brand colour
   "rgba(110, 200, 240",  // cool
 ] as const;
 
 const LIGHT_PALETTE = [
   "rgba(28, 32, 40",     // ink
-  "rgba(196, 116, 18",   // burnt amber
+  "rgba(14, 116, 144",   // deep cyan
   "rgba(42, 92, 190",    // deep blue
 ] as const;
 

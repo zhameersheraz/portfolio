@@ -18,7 +18,7 @@ export const SITE = {
     "Computer Science student. CTF writeups, pentesting notes, and small things I have built while figuring out how computers actually work.",
   location: "Philippines",
   email: "zhameersheraztampugao@gmail.com",
-  url: "https://portfolio.zhameersheraz.workers.dev",
+  url: "https://portfolio.zhameertampugao.workers.dev",
 } as const;
 
 export const SOCIAL = [
@@ -46,12 +46,13 @@ export const SOCIAL = [
 
 // Home is deliberately absent. The </> mark in the navbar is the home link,
 // so a fourth item next to it would be a second door to the same room.
-// Certifications is an anchor into the About page rather than its own route,
-// because the certificates already live in that page's grid.
+// Certifications is its own route. As an anchor into the About page it
+// scrolled through the whole biography first, which read as one long page and
+// lit two nav items at once.
 export const NAV = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
-  { label: "Certifications", href: "/about#certifications" },
+  { label: "Certifications", href: "/certifications" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -158,7 +159,7 @@ export const PROJECTS = [
     title: "Trash Sorter - AI waste classifier",
     repo: "zhameersheraz/trash-sorter",
     href: "https://github.com/zhameersheraz/trash-sorter",
-    demo: "https://trash-sorter.zhameersheraz.workers.dev/",
+    demo: "https://trash-sorter.zhameertampugao.workers.dev/",
     demoLabel: "Live Demo",
     summary:
       "Landfills cost local governments P17 to P46 million a day and most households do not segregate at source. A Teachable Machine classifier sorts a piece of waste into recycling, compost or general from the camera, with a confidence score for every class. Runs on the device, no server, no account.",
@@ -567,7 +568,7 @@ export const VALUE: ValueCase[] = [
     who: "Households that pay for a garbage service they do not get value out of.",
     repo: "zhameersheraz/trash-sorter",
     href: "https://github.com/zhameersheraz/trash-sorter",
-    demo: "https://trash-sorter.zhameersheraz.workers.dev/",
+    demo: "https://trash-sorter.zhameertampugao.workers.dev/",
     source: {
       label: "World Bank / COA",
       href: "https://www.coa.gov.ph/download/5699/solid-waste-management-program/74286/solid-waste-management-program-pao-2023-01.pdf",

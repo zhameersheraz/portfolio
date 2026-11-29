@@ -6,10 +6,7 @@ import {
   Hammer,
   MapPin,
   GraduationCap,
-  Award,
-  ArrowUpRight,
 } from "lucide-react";
-import { CERTS } from "@/lib/config";
 import { Reveal } from "@/components/reveal";
 
 const HIGHLIGHTS = [
@@ -108,61 +105,6 @@ export function About() {
         </div>
       </div>
 
-      <div id="certifications" className="mt-12">
-        <div className="flex items-center gap-2 text-mono text-muted-foreground">
-          <Award className="h-3.5 w-3.5 text-accent" />
-          <span className="text-accent">03</span>
-          <span>·</span>
-          <span className="uppercase tracking-[0.14em]">Certifications</span>
-        </div>
-        <h3 className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">Courses, roles and competitions</h3>
-        <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">Course completions, role certifications and a competition certificate. Every card links to its verification page.</p>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CERTS.map((cert) => (
-            <a
-              key={cert.id}
-              href={cert.link ?? cert.image}
-              target="_blank"
-              rel="noreferrer"
-              className="panel panel-hover block overflow-hidden"
-            >
-              <div
-                className="relative w-full overflow-hidden bg-foreground/5"
-                style={{ aspectRatio: cert.aspect ?? 4 / 3 }}
-              >
-                <Image
-                  src={cert.image}
-                  alt={`${cert.title} - ${cert.issuer}`}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                  unoptimized={cert.image.startsWith("http") || cert.image.endsWith(".svg")}
-                />
-              </div>
-              <div className="p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <h4 className="text-sm font-semibold leading-tight">{cert.title}</h4>
-                  {/* Every cert already links to its issuer's verification
-                      page. The anchor alone gave no hint of it, so the card
-                      now says so rather than relying on the cursor. */}
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-                    aria-hidden
-                  />
-                </div>
-                <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{cert.issuer}</span>
-                  <span className="text-mono">{cert.issued}</span>
-                </div>
-                <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors group-hover:text-foreground">
-                  Verify ↗
-                </p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
