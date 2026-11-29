@@ -43,3 +43,10 @@ next-env.d.ts
 /data
 /storage/*.json
 !/.storage/.gitkeep
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example

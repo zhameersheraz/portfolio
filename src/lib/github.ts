@@ -8,6 +8,12 @@ const API = "https://api.github.com";
 const headers: HeadersInit = {
   Accept: "application/vnd.github+json",
   "X-GitHub-Api-Version": "2022-11-28",
+  // GitHub's API policy requires a User-Agent on every request and rejects
+  // the ones without it. Node's fetch sends one by accident, Workers' fetch
+  // sends "Cloudflare-Workers", and GitHub turns that into a hard failure, so
+  // every call from the Worker was returning nothing and the project cards
+  // rendered as zero. Stated explicitly so it does not depend on the host.
+  "User-Agent": "zham-portfolio",
   ...(process.env.GITHUB_TOKEN
     ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
     : {}),
@@ -47,32 +53,100 @@ export type UserInfo = {
   created_at: string;
 };
 
-async function ghFetch<T>(path: string, revalidate = 3600): Promise<T | null> {
+/**
+ * How long a GitHub answer is good for.
+ *
+ * Thirty minutes is right for a portfolio: the star and fork counts on a card
+ * do not need to be live to the second, and the pushed date is already
+ * rounded to the month.
+ */
+const CACHE_SECONDS = 1800;
+
+/**
+ * The Workers Cache API, when it exists.
+ *
+ * Cloudflare does not honour a Cache-Control header on a Worker response the
+ * way Vercel honours one on a route, so without this every project card on
+ * the page was a separate call to GitHub. Eight cards meant eight calls per
+ * visitor, against an unauthenticated limit of sixty an hour shared across
+ * every Worker on Cloudflare's address range. The site throttled itself.
+ *
+ * On Vercel the Cache-Control header on the route response already does this
+ * job, so caches is simply absent and nothing changes.
+ */
+function edgeCache(): Cache | undefined {
+  const c = (globalThis as { caches?: { default?: Cache } }).caches;
+  return c?.default;
+}
+
+/**
+ * Throws on a non-ok response rather than returning null. A null return
+ * made every caller treat "rate limited" and "repo missing" as the same
+ * thing, which is how a shared quota exhaustion looked like a broken link.
+ */
+async function ghFetch<T>(path: string, revalidate = 3600): Promise<T> {
+  const url = `${API}${path}`;
+  const cache = edgeCache();
+
+  if (cache) {
+    try {
+      const hit = await cache.match(new Request(url));
+      if (hit) return (await hit.json()) as T;
+    } catch {
+      /* fall through to a live fetch */
+    }
+  }
+
+  let res: Response;
   try {
-    const res = await fetch(`${API}${path}`, {
+    res = await fetch(url, {
       headers,
       next: { revalidate },
     });
-    if (!res.ok) {
-      console.warn(`[github] ${path} → ${res.status}`);
-      return null;
-    }
-    return (await res.json()) as T;
   } catch (err) {
     console.warn(`[github] ${path} failed:`, err);
-    return null;
+    throw err;
   }
+
+  if (!res.ok) {
+    // The status is worth keeping. "Not found" and "rate limited" are very
+    // different problems and the old message hid which one it was.
+    console.warn(`[github] ${path} → ${res.status} ${res.statusText}`);
+    const err = new Error(`GitHub API ${res.status} for ${path}`);
+    (err as { upstreamStatus?: number }).upstreamStatus = res.status;
+    throw err;
+  }
+
+  const body = await res.json();
+
+  if (cache) {
+    try {
+      await cache.put(
+        new Request(url),
+        new Response(JSON.stringify(body), {
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": `public, max-age=${CACHE_SECONDS}`,
+          },
+        }),
+      );
+    } catch {
+      /* a cache miss next time is not worth failing the request over */
+    }
+  }
+
+  return body as T;
 }
 
 export function getRepo(owner: string, repo: string) {
   return ghFetch<RepoInfo>(`/repos/${owner}/${repo}`, 1800);
 }
 
-export function getUser(username: string) {
+export function getUser(username: string): Promise<UserInfo> {
   return ghFetch<UserInfo>(`/users/${username}`, 3600);
 }
 
-export function getRepos(username: string) {
+export function getRepos(username: string): Promise<RepoInfo[]> {
   return ghFetch<RepoInfo[]>(`/users/${username}/repos?per_page=100&sort=updated`, 1800);
 }
 
@@ -82,7 +156,6 @@ export function getRepos(username: string) {
  */
 export async function getRepoStats(owner: string, repo: string) {
   const info = await getRepo(owner, repo);
-  if (!info) return null;
   return {
     stars: info.stargazers_count,
     forks: info.forks_count,

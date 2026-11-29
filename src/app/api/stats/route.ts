@@ -7,10 +7,19 @@ export const dynamic = "force-dynamic";
 export const revalidate = 1800;
 
 export async function GET() {
-  const [user, repos] = await Promise.all([
-    getUser(STATS.githubHandle),
-    getRepos(STATS.githubHandle),
-  ]);
+  // The GitHub client throws on a non-ok response now, so a rate limited or
+  // missing profile has to be caught here rather than turning the whole
+  // route into a 500. The page renders zeroes instead of nothing.
+  let user = null;
+  let repos = null;
+  try {
+    [user, repos] = await Promise.all([
+      getUser(STATS.githubHandle),
+      getRepos(STATS.githubHandle),
+    ]);
+  } catch (err) {
+    console.warn("[stats] github unavailable:", err);
+  }
 
   const totalStars = repos?.reduce((sum, r) => sum + r.stargazers_count, 0) ?? 0;
   const totalForks = repos?.reduce((sum, r) => sum + r.forks_count, 0) ?? 0;

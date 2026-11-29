@@ -9,6 +9,27 @@ export async function GET(req: Request) {
   const repo = url.searchParams.get("repo");
   const user = url.searchParams.get("user");
 
+  /**
+   * GitHub's own status, carried up from the client so the two very
+   * different failures do not look identical from outside.
+   *
+   * A 404 means the repo is genuinely not there. A 403 or a 429 means the
+   * shared address range ran out of unauthenticated quota, which is a rate
+   * limit and nothing to do with the repo. Saying "rate limited" when the
+   * real answer is "add a token" cost an afternoon.
+   */
+  const failure = (status: number, message: string) => {
+    const rateLimited = status === 403 || status === 429;
+    return NextResponse.json(
+      {
+        error: message,
+        reason: rateLimited ? "rate-limited" : "not-found",
+        upstream: status,
+      },
+      { status: rateLimited ? 503 : 404 },
+    );
+  };
+
   try {
     if (repo) {
       const [owner, name] = repo.split("/");
@@ -18,25 +39,24 @@ export async function GET(req: Request) {
           { status: 400 },
         );
       }
-      const stats = await getRepoStats(owner, name);
-      if (!stats) {
-        return NextResponse.json(
-          { error: "Repo not found or rate-limited" },
-          { status: 404 },
-        );
+      try {
+        const stats = await getRepoStats(owner, name);
+        return NextResponse.json(stats, {
+          headers: { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=3600" },
+        });
+      } catch (err) {
+        const status = (err as { upstreamStatus?: number }).upstreamStatus ?? 0;
+        return failure(status, "Repo not found or rate-limited");
       }
-      return NextResponse.json(stats, {
-        headers: { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=3600" },
-      });
     }
 
     if (user) {
-      const repos = await getRepos(user);
-      if (!repos) {
-        return NextResponse.json(
-          { error: "User not found or rate-limited" },
-          { status: 404 },
-        );
+      let repos;
+      try {
+        repos = await getRepos(user);
+      } catch (err) {
+        const status = (err as { upstreamStatus?: number }).upstreamStatus ?? 0;
+        return failure(status, "User not found or rate-limited");
       }
       const trimmed = repos
         .filter((r) => !r.fork)

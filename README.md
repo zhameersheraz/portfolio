@@ -3,7 +3,7 @@
 My personal site. Open-source security tools, hardware research, and small things
 I build while figuring out how computers actually work.
 
-Live: [zhameersheraz-portfolio.vercel.app](https://zhameersheraz-portfolio.vercel.app)
+Live: [portfolio.enjeanearz.workers.dev](https://portfolio.enjeanearz.workers.dev)
 
 ## What's on it
 
@@ -62,7 +62,39 @@ All routes are rate-limited per IP.
 
 ## Deploy
 
-Pushed to `main` -> Vercel builds and deploys automatically. No extra config.
+Live at [portfolio.enjeanearz.workers.dev](https://portfolio.enjeanearz.workers.dev).
+
+The site runs on **Cloudflare Workers**, not Pages. Pages only serves static
+assets and this app has four API routes, including a contact form that needs a
+Node runtime. The [OpenNext](https://opennext.js.org/cloudflare) adapter runs
+the Next.js app on Workers unchanged, so the route handlers, the shared
+`@/lib` imports and the whole build stay exactly as they are.
+
+```bash
+npm install
+npx wrangler login          # once
+npm run deploy              # build the worker and upload it
+npm run preview             # run it locally in wrangler before deploying
+```
+
+Secrets live on the Worker, not in a file:
+
+```bash
+npx wrangler secret put FORMSPREE_FORM_ID
+npx wrangler secret put GITHUB_TOKEN
+```
+
+The view counter uses a **KV namespace** named in `wrangler.jsonc`. It used to
+write to a file on disk, which survives neither a Vercel redeploy nor a Worker
+cold start, so the numbers reset on every deploy. KV persists.
+
+GitHub answers are cached in the Workers Cache API for thirty minutes. Without
+it every project card was a separate call to GitHub, eight calls per visitor,
+against a sixty an hour limit shared across Cloudflare's address range. The
+site throttled itself.
+
+`npm run build` still produces a normal `next build` output, so the Vercel
+deployment keeps working as a fallback.
 
 ## License
 

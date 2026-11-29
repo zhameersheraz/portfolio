@@ -1,0 +1,35 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "portfolio",
+	"compatibility_date": "2026-11-29",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			// see https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "portfolio"
+		}
+	],
+	"kv_namespaces": [
+		{
+			// The view counter. It used to write to a file on disk, which
+			// survives neither a Vercel redeploy nor a Worker cold start, so
+			// the numbers reset on every deploy. KV actually persists.
+			"binding": "VIEWS",
+			"id": "300b4709938a4cfbb499110caf1fb838",
+			"preview_id": "300b4709938a4cfbb499110caf1fb838"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
