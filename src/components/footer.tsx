@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
-import Image from "next/image";
 import { SITE } from "@/lib/config";
+import { BrandMark } from "@/components/brand-mark";
 import { SocialChips } from "@/components/social-chips";
 
 export function Footer() {
@@ -17,15 +17,7 @@ export function Footer() {
             >
               {/* Same mark as the nav. The footer used to carry its own </>
                   text run, which meant two different brands on one page. */}
-              <Image
-                src="/logo-mark.svg"
-                alt=""
-                width={24}
-                height={24}
-                unoptimized
-                aria-hidden
-                className="h-6 w-6 shrink-0"
-              />
+              <BrandMark className="h-6 w-6 shrink-0 text-accent transition-colors group-hover:text-foreground" />
               <span className="h-4 w-px bg-border" aria-hidden />
               <span className="eyebrow">{SITE.navName}</span>
             </Link>

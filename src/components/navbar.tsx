@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
@@ -9,6 +8,7 @@ import { X } from "lucide-react";
 import { NAV, SITE } from "@/lib/config";
 import { scrollTopThen } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "@/components/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SoundToggle } from "@/components/sound-toggle";
 
@@ -117,19 +117,11 @@ export function Navbar() {
           className="group flex items-center gap-3"
           aria-label={`${SITE.name} home`}
         >
-          {/* The mark is a real file now, not a text run. It was </> before,
+          {/* The mark is a real component now, not a text run. It was </> before,
               which read as punctuation and looked like every other dev
-              template. unoptimized passes the SVG straight through so it
-              never goes near the image optimizer. */}
-          <Image
-            src="/logo-mark.svg"
-            alt=""
-            width={28}
-            height={28}
-            unoptimized
-            aria-hidden
-            className="h-7 w-7 shrink-0"
-          />
+              template. The colour comes from the theme, so it is cyan on the
+              dark ground and ink on the paper one. */}
+          <BrandMark className="h-7 w-7 shrink-0 text-accent transition-colors group-hover:text-foreground" />
           <span className="hidden h-5 w-px bg-border sm:block" aria-hidden />
           <span className="eyebrow hidden sm:inline">{SITE.navName}</span>
         </Link>
