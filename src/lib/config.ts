@@ -218,7 +218,7 @@ export const PROJECTS = [
     title: "KDS - Kitchen Display System",
     repo: "zhameersheraz/kds-app",
     href: "https://github.com/zhameersheraz/kds-app",
-    demo: "https://kds-app.onrender.com",
+    demo: "https://kitchendisplay.onrender.com",
     demoLabel: "Live Demo",
     summary:
       "Order accuracy sits at 85 to 89% and one wrong order costs P18 to P30 in thrown food, remake labour and refunds. Orders move from counter to kitchen to table over a live socket, with server, kitchen and admin roles, thermal ticket printing, and migrations that repair themselves.",
@@ -599,7 +599,7 @@ export const VALUE: ValueCase[] = [
     who: "Independent restaurants and canteens running on paper tickets.",
     repo: "zhameersheraz/kds-app",
     href: "https://github.com/zhameersheraz/kds-app",
-    demo: "https://kds-app.onrender.com",
+    demo: "https://kitchendisplay.onrender.com",
     source: {
       label: "QSR Magazine drive-thru data",
       href: "https://www.novatab.com/blog/how-to-minimize-order-errors-in-restaurants",
