@@ -44,7 +44,7 @@ export const SOCIAL = [
   },
 ] as const;
 
-// Home is deliberately absent. The </> mark in the navbar is the home link,
+// Home is deliberately absent. The mark in the navbar is the home link,
 // so a fourth item next to it would be a second door to the same room.
 // Certifications is its own route. As an anchor into the About page it
 // scrolled through the whole biography first, which read as one long page and
