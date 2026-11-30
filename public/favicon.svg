@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <path d="M3 8 L29 8 L3 24 L29 24" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
-  <text x="16" y="14" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="currentColor" dominant-baseline="middle">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Zhameer Sheraz">
+  <!-- Same mark as logo-mark.svg. Explicit colours on purpose: a favicon
+       has no CSS context, so currentColor would resolve to black and the
+       mark would vanish on a dark tab bar. The knockout hole shows whatever
+       is behind it, so it reads on light chrome and dark chrome alike. -->
+  <defs>
+    <mask id="hexZFavicon">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M18 22 H46 L18 42 H46" stroke="#000" stroke-width="7"
+            stroke-linecap="square" stroke-linejoin="miter"/>
+    </mask>
+  </defs>
+  <path d="M32 3 L58 18 L58 46 L32 61 L6 46 L6 18 Z"
+        fill="#12D9F8" mask="url(#hexZFavicon)"/>
 </svg>

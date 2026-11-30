@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
@@ -116,12 +117,19 @@ export function Navbar() {
           className="group flex items-center gap-3"
           aria-label={`${SITE.name} home`}
         >
-          {/* Bold, and tight. The reference mark is a heavy geometric glyph,
-              not a text run at regular weight, and at 20px regular it read as
-              punctuation. */}
-          <span className="text-display text-[1.35rem] font-bold leading-none tracking-[-0.06em] transition-colors group-hover:text-accent">
-            &lt;/&gt;
-          </span>
+          {/* The mark is a real file now, not a text run. It was </> before,
+              which read as punctuation and looked like every other dev
+              template. unoptimized passes the SVG straight through so it
+              never goes near the image optimizer. */}
+          <Image
+            src="/logo-mark.svg"
+            alt=""
+            width={28}
+            height={28}
+            unoptimized
+            aria-hidden
+            className="h-7 w-7 shrink-0"
+          />
           <span className="hidden h-5 w-px bg-border sm:block" aria-hidden />
           <span className="eyebrow hidden sm:inline">{SITE.navName}</span>
         </Link>
