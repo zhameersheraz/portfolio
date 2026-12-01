@@ -267,7 +267,7 @@ export type WriteupRepo = {
 export const WRITEUPS: WriteupRepo[] = [
   {
     slug: "pointeroverflow",
-    name: "Pointer Overflow Write-ups",
+    name: "Pointer Overflow 2026 Write-ups",
     ctf: "Pointer Overflow",
     repo: "zhameersheraz/POCTF-Writeups",
     href: "https://github.com/zhameersheraz/POCTF-Writeups",
