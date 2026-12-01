@@ -1,0 +1,86 @@
+import { ArrowUpRight } from "lucide-react";
+import { SectionHeader } from "@/components/about";
+import { Reveal } from "@/components/reveal";
+import { WRITEUPS, WRITEUP_TOTAL } from "@/lib/config";
+
+/**
+ * The write-ups.
+ *
+ * Every claim on this site is backed by a solve somebody can read. These are
+ * the repositories, not the projects, and they are the part a security
+ * person reads first, so they get their own section rather than being
+ * buried inside the project grid.
+ *
+ * The counts are the number of write-ups in each repository.
+ */
+export function Writeups({ bare = false }: { bare?: boolean }) {
+  return (
+    <section
+      id="writeups"
+      className={
+        bare
+          ? "pb-8"
+          : "container-wide pt-24 pb-16 md:pt-32 md:pb-20"
+      }
+    >
+      {!bare && (
+        <SectionHeader
+          index="05"
+          label="Write-ups"
+          title="The solves, written up"
+          description={`${WRITEUP_TOTAL.toLocaleString("en-US")} CTF write-ups across ${WRITEUPS.length} competitions. Each one has the background you need, the solve step by step, the terminal session, and what went wrong on the way.`}
+        />
+      )}
+
+      <div
+        className={
+          bare
+            ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            : "mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        }
+      >
+        {WRITEUPS.map((w, i) => (
+          <Reveal key={w.slug} className="h-full" delay={Math.min(i, 4) * 60}>
+            <a
+              href={w.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="panel panel-hover group flex h-full flex-col gap-3 p-5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")} · {w.ctf}
+                </span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent"
+                  aria-hidden
+                />
+              </div>
+
+              <h3 className="text-display text-base font-bold leading-snug text-foreground">
+                {w.name}
+              </h3>
+
+              <p className="text-xs leading-relaxed text-muted-foreground text-pretty">
+                {w.note}
+              </p>
+
+              <div className="mt-auto flex items-baseline gap-2 pt-2">
+                <span className="font-display text-2xl leading-none text-foreground">
+                  {w.writeups}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  write-ups
+                </span>
+              </div>
+
+              <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">
+                {w.categories}
+              </p>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}

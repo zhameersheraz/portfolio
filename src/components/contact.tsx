@@ -67,7 +67,7 @@ export function Contact({ immediate = false }: { immediate?: boolean }) {
     <section id="contact" className="container-wide section-pad">
       <SectionHeader
         immediate={immediate}
-        index="05"
+        index="06"
         label="Contact"
         title="Get in touch"
         description="Bug bounty invites, collab, writeup suggestions, or just a hello."

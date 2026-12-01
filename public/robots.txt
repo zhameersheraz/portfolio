@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zhameersheraz.dev/sitemap.xml
+Sitemap: https://zhameer.tampugao.workers.dev/sitemap.xml

@@ -52,6 +52,7 @@ export const SOCIAL = [
 export const NAV = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
+  { label: "Write-ups", href: "/writeups" },
   { label: "Certifications", href: "/certifications" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -235,6 +236,115 @@ export const PROJECTS = [
     art: "/art/kds.jpg",
   },
 ] as const;
+
+/**
+ * CTF write-ups.
+ *
+ * The write-ups are the proof behind every claim on this site. They are
+ * separate repos because there are hundreds of them and they do not belong
+ * in the portfolio repo, but they are the strongest thing here: a solve
+ * somebody can read, with the commands and the output.
+ *
+ * The counts are the number of write-ups in each repo. The JerseyCTF one
+ * also carries the placement, because a 42nd place out of 398 teams on an
+ * international CTF is worth stating plainly.
+ */
+export type WriteupRepo = {
+  slug: string;
+  name: string;
+  ctf: string;
+  repo: string;
+  href: string;
+  writeups: number;
+  categories: string;
+  note: string;
+};
+
+export const WRITEUPS: WriteupRepo[] = [
+  {
+    slug: "picoctf",
+    name: "picoCTF Write-ups",
+    ctf: "picoCTF",
+    repo: "zhameersheraz/picoCTF-Writeups",
+    href: "https://github.com/zhameersheraz/picoCTF-Writeups",
+    writeups: 414,
+    categories:
+      "Crypto, Forensics, Web, Binary, Reverse, AI, Blockchain",
+    note: "Seven seasons of the beginner-friendly CTF, from 2019 to 2026.",
+  },
+  {
+    slug: "imaginaryctf",
+    name: "ImaginaryCTF Write-ups",
+    ctf: "ImaginaryCTF",
+    repo: "zhameersheraz/ImaginaryCTF-Writeups",
+    href: "https://github.com/zhameersheraz/ImaginaryCTF-Writeups",
+    writeups: 516,
+    categories: "Crypto, Misc, Web, Rev, Pwn, Forensics, OSINT",
+    note: "The big student CTF. The most challenges I have written up.",
+  },
+  {
+    slug: "hacktheflag",
+    name: "Hack The Flag Write-ups",
+    ctf: "Hack The Flag",
+    repo: "zhameersheraz/HackTheFlag-Writeups",
+    href: "https://github.com/zhameersheraz/HackTheFlag-Writeups",
+    writeups: 93,
+    categories: "Web, Forensics, Crypto, Misc, Rev, Pwn, OSINT",
+    note: "Challenges from across the Hack The Flag seasons.",
+  },
+  {
+    slug: "cybertalents",
+    name: "CyberTalents Write-ups",
+    ctf: "CyberTalents",
+    repo: "zhameersheraz/CyberTalents-Writeups",
+    href: "https://github.com/zhameersheraz/CyberTalents-Writeups",
+    writeups: 80,
+    categories: "Crypto, General, Network, Forensics, OSINT, Bash",
+    note: "The training platform, with folders that match its own categories.",
+  },
+  {
+    slug: "jerseyctf",
+    name: "JerseyCTF Write-ups",
+    ctf: "JerseyCTF",
+    repo: "zhameersheraz/JerseyCTF-Writeups",
+    href: "https://github.com/zhameersheraz/JerseyCTF-Writeups",
+    writeups: 29,
+    categories: "Forensics, Crypto, Web, Bin, Misc, OSINT",
+    note: "Team seraphwn placed 42nd out of 398 teams in JerseyCTF VI.",
+  },
+  {
+    slug: "tryhackme",
+    name: "TryHackMe Write-ups",
+    ctf: "TryHackMe",
+    repo: "zhameersheraz/TryHackMe-Writeups",
+    href: "https://github.com/zhameersheraz/TryHackMe-Writeups",
+    writeups: 21,
+    categories: "Web, Crypto, OSINT, Linux, Networking, Rev",
+    note: "Rooms sorted by the difficulty TryHackMe gives them.",
+  },
+  {
+    slug: "syborgctf",
+    name: "SyborgCTF Write-ups",
+    ctf: "SyborgCTF",
+    repo: "zhameersheraz/SyborgCTF-Writeups",
+    href: "https://github.com/zhameersheraz/SyborgCTF-Writeups",
+    writeups: 13,
+    categories: "Crypto, Forensics, General Skills",
+    note: "Challenges from the Syborg cyber security club CTF.",
+  },
+  {
+    slug: "hackthebox",
+    name: "Hack The Box Write-ups",
+    ctf: "Hack The Box",
+    repo: "zhameersheraz/HackTheBox-Writeups",
+    href: "https://github.com/zhameersheraz/HackTheBox-Writeups",
+    writeups: 5,
+    categories: "Reverse Engineering",
+    note: "Machine write-ups. The short list, and it is growing.",
+  },
+];
+
+export const WRITEUP_TOTAL = WRITEUPS.reduce((n, w) => n + w.writeups, 0);
 
 export const SKILLS = [
   {
