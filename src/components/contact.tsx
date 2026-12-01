@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -67,6 +67,7 @@ export function Contact({ immediate = false }: { immediate?: boolean }) {
     <section id="contact" className="container-wide section-pad">
       <SectionHeader
         immediate={immediate}
+        level={immediate ? "h1" : "h2"}
         index="06"
         label="Contact"
         title="Get in touch"

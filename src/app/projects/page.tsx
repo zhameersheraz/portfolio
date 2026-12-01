@@ -12,6 +12,8 @@ export default function ProjectsPage() {
     <div className="container-wide pt-28 pb-24">
       <SectionHeader
         immediate
+
+        level="h1"
         index="01"
         label="Projects"
         title="Public projects"

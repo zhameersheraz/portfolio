@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import {
   Terminal,
   ShieldCheck,
@@ -50,7 +50,7 @@ const HOW = [
 export function About() {
   return (
     <section id="about" className="container-wide section-pad">
-      <SectionHeader immediate index="01" label="About" title="Who I am" description="A short version, in case the long version scrolls past you." />
+      <SectionHeader immediate level="h1" index="01" label="About" title="Who I am" description="A short version, in case the long version scrolls past you." />
       <div className="panel relative mt-10 grid gap-8 p-7 md:grid-cols-[auto_1fr] md:gap-12 md:p-10 bracket-corner">
         <div className="relative mx-auto flex flex-col items-center md:mx-0 md:items-start">
           {/* No blurred glow behind this and no ring on it. Both were drawing
@@ -113,14 +113,16 @@ export function About() {
   );
 }
 
-export function SectionHeader({ index, label, title, description, immediate = false }: { index: string; label: string; title: string; description?: string; immediate?: boolean }) {
+export function SectionHeader({ index, label, title, description, immediate = false, level = "h2" }: { index: string; label: string; title: string; description?: string; immediate?: boolean; level?: "h1" | "h2" }) {
+  const Heading = level;
   return (
     <Reveal immediate={immediate} className="flex flex-col gap-2">
       <div className="flex items-center gap-3 text-mono text-muted-foreground">
         <span className="text-accent">{index}</span><span>·</span><span className="uppercase tracking-[0.14em]">{label}</span>
       </div>
-      <h2 className="text-section mt-2 text-3xl font-bold text-foreground md:text-4xl">{title}</h2>
+      <Heading className="text-section mt-2 text-3xl font-bold text-foreground md:text-4xl">{title}</Heading>
       {description && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground text-pretty md:text-base">{description}</p>}
     </Reveal>
   );
 }
+

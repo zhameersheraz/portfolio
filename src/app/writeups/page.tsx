@@ -13,6 +13,8 @@ export default function WriteupsPage() {
     <div className="container-wide pt-28 pb-24">
       <SectionHeader
         immediate
+
+        level="h1"
         index="01"
         label="Write-ups"
         title="Every solve, written down"
@@ -24,3 +26,4 @@ export default function WriteupsPage() {
     </div>
   );
 }
+
