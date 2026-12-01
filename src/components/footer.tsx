@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { SITE } from "@/lib/config";
 import { BrandMark } from "@/components/brand-mark";
+import { SoundToggle } from "@/components/sound-toggle";
 import { SocialChips } from "@/components/social-chips";
 
 export function Footer() {
@@ -36,9 +37,20 @@ export function Footer() {
           <p className="font-mono uppercase tracking-wider">
             © {year} {SITE.name}
           </p>
-          <p className="font-mono uppercase tracking-wider">
-            Built with TypeScript + Next.js · Hosted on Cloudflare Workers
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p className="font-mono uppercase tracking-wider">
+              Built with TypeScript + Next.js · Hosted on Cloudflare Workers
+            </p>
+            {/* The sound switch lives down here rather than in the nav. It was
+                the one control most visitors would never press, sitting in the
+                best space on the page next to four real links. */}
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                Interface sounds
+              </span>
+              <SoundToggle />
+            </div>
+          </div>
         </div>
       </div>
     </footer>

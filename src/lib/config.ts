@@ -245,6 +245,9 @@ export const PROJECTS = [
  * in the portfolio repo, but they are the strongest thing here: a solve
  * somebody can read, with the commands and the output.
  *
+ * Only the competitions that are public are listed. The other write-up
+ * repositories stay private for now.
+ *
  * The counts are the number of write-ups in each repo. The JerseyCTF one
  * also carries the placement, because a 42nd place out of 398 teams on an
  * international CTF is worth stating plainly.
@@ -271,26 +274,6 @@ export const WRITEUPS: WriteupRepo[] = [
     categories:
       "Crypto, Forensics, Web, Binary, Reverse, AI, Blockchain",
     note: "Seven seasons of the beginner-friendly CTF, from 2019 to 2026.",
-  },
-  {
-    slug: "imaginaryctf",
-    name: "ImaginaryCTF Write-ups",
-    ctf: "ImaginaryCTF",
-    repo: "zhameersheraz/ImaginaryCTF-Writeups",
-    href: "https://github.com/zhameersheraz/ImaginaryCTF-Writeups",
-    writeups: 516,
-    categories: "Crypto, Misc, Web, Rev, Pwn, Forensics, OSINT",
-    note: "The big student CTF. The most challenges I have written up.",
-  },
-  {
-    slug: "hacktheflag",
-    name: "Hack The Flag Write-ups",
-    ctf: "Hack The Flag",
-    repo: "zhameersheraz/HackTheFlag-Writeups",
-    href: "https://github.com/zhameersheraz/HackTheFlag-Writeups",
-    writeups: 93,
-    categories: "Web, Forensics, Crypto, Misc, Rev, Pwn, OSINT",
-    note: "Challenges from across the Hack The Flag seasons.",
   },
   {
     slug: "cybertalents",
@@ -321,26 +304,6 @@ export const WRITEUPS: WriteupRepo[] = [
     writeups: 21,
     categories: "Web, Crypto, OSINT, Linux, Networking, Rev",
     note: "Rooms sorted by the difficulty TryHackMe gives them.",
-  },
-  {
-    slug: "syborgctf",
-    name: "SyborgCTF Write-ups",
-    ctf: "SyborgCTF",
-    repo: "zhameersheraz/SyborgCTF-Writeups",
-    href: "https://github.com/zhameersheraz/SyborgCTF-Writeups",
-    writeups: 13,
-    categories: "Crypto, Forensics, General Skills",
-    note: "Challenges from the Syborg cyber security club CTF.",
-  },
-  {
-    slug: "hackthebox",
-    name: "Hack The Box Write-ups",
-    ctf: "Hack The Box",
-    repo: "zhameersheraz/HackTheBox-Writeups",
-    href: "https://github.com/zhameersheraz/HackTheBox-Writeups",
-    writeups: 5,
-    categories: "Reverse Engineering",
-    note: "Machine write-ups. The short list, and it is growing.",
   },
 ];
 
