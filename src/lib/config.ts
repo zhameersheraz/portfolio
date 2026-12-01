@@ -245,8 +245,8 @@ export const PROJECTS = [
  * in the portfolio repo, but they are the strongest thing here: a solve
  * somebody can read, with the commands and the output.
  *
- * Only the competitions that are public are listed. The other write-up
- * repositories stay private for now.
+ * Only the write-up repositories that are public are listed. The other four
+ * stay private for now.
  *
  * The counts are the number of write-ups in each repo. The JerseyCTF one
  * also carries the placement, because a 42nd place out of 398 teams on an
