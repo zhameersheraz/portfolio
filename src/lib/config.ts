@@ -266,6 +266,18 @@ export type WriteupRepo = {
 
 export const WRITEUPS: WriteupRepo[] = [
   {
+    slug: "pointeroverflow",
+    name: "Pointer Overflow Write-ups",
+    ctf: "Pointer Overflow",
+    repo: "zhameersheraz/POCTF-Writeups",
+    href: "https://github.com/zhameersheraz/POCTF-Writeups",
+    logo: "/ctf/poctf.png",
+    writeups: 69,
+    categories:
+      "Crypto, Exploit, Forensics, Game Hacking, Misc, OSINT, Reverse, Stego, Web",
+    note: "Solo entry, all 69 challenges solved. 21st of 1752 teams.",
+  },
+  {
     slug: "picoctf",
     name: "picoCTF Write-ups",
     ctf: "picoCTF",
@@ -278,17 +290,6 @@ export const WRITEUPS: WriteupRepo[] = [
     note: "Seven seasons of the beginner-friendly CTF, from 2019 to 2026.",
   },
   {
-    slug: "cybertalents",
-    name: "CyberTalents Write-ups",
-    ctf: "CyberTalents",
-    repo: "zhameersheraz/CyberTalents-Writeups",
-    href: "https://github.com/zhameersheraz/CyberTalents-Writeups",
-    logo: "/ctf/cybertalents.png",
-    writeups: 80,
-    categories: "Crypto, General, Network, Forensics, OSINT, Bash",
-    note: "The training platform, with folders that match its own categories.",
-  },
-  {
     slug: "jerseyctf",
     name: "JerseyCTF Write-ups",
     ctf: "JerseyCTF",
@@ -298,6 +299,17 @@ export const WRITEUPS: WriteupRepo[] = [
     writeups: 29,
     categories: "Forensics, Crypto, Web, Bin, Misc, OSINT",
     note: "Team seraphwn placed 42nd out of 398 teams in JerseyCTF VI.",
+  },
+  {
+    slug: "cybertalents",
+    name: "CyberTalents Write-ups",
+    ctf: "CyberTalents",
+    repo: "zhameersheraz/CyberTalents-Writeups",
+    href: "https://github.com/zhameersheraz/CyberTalents-Writeups",
+    logo: "/ctf/cybertalents.png",
+    writeups: 80,
+    categories: "Crypto, General, Network, Forensics, OSINT, Bash",
+    note: "The training platform, with folders that match its own categories.",
   },
   {
     slug: "tryhackme",
