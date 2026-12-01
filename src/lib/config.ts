@@ -258,6 +258,7 @@ export type WriteupRepo = {
   ctf: string;
   repo: string;
   href: string;
+  logo: string;
   writeups: number;
   categories: string;
   note: string;
@@ -270,6 +271,7 @@ export const WRITEUPS: WriteupRepo[] = [
     ctf: "picoCTF",
     repo: "zhameersheraz/picoCTF-Writeups",
     href: "https://github.com/zhameersheraz/picoCTF-Writeups",
+    logo: "/ctf/picoctf.png",
     writeups: 414,
     categories:
       "Crypto, Forensics, Web, Binary, Reverse, AI, Blockchain",
@@ -281,6 +283,7 @@ export const WRITEUPS: WriteupRepo[] = [
     ctf: "CyberTalents",
     repo: "zhameersheraz/CyberTalents-Writeups",
     href: "https://github.com/zhameersheraz/CyberTalents-Writeups",
+    logo: "/ctf/cybertalents.png",
     writeups: 80,
     categories: "Crypto, General, Network, Forensics, OSINT, Bash",
     note: "The training platform, with folders that match its own categories.",
@@ -291,6 +294,7 @@ export const WRITEUPS: WriteupRepo[] = [
     ctf: "JerseyCTF",
     repo: "zhameersheraz/JerseyCTF-Writeups",
     href: "https://github.com/zhameersheraz/JerseyCTF-Writeups",
+    logo: "/ctf/jerseyctf.png",
     writeups: 29,
     categories: "Forensics, Crypto, Web, Bin, Misc, OSINT",
     note: "Team seraphwn placed 42nd out of 398 teams in JerseyCTF VI.",
@@ -301,6 +305,7 @@ export const WRITEUPS: WriteupRepo[] = [
     ctf: "TryHackMe",
     repo: "zhameersheraz/TryHackMe-Writeups",
     href: "https://github.com/zhameersheraz/TryHackMe-Writeups",
+    logo: "/ctf/tryhackme.png",
     writeups: 21,
     categories: "Web, Crypto, OSINT, Linux, Networking, Rev",
     note: "Rooms sorted by the difficulty TryHackMe gives them.",

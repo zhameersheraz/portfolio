@@ -57,6 +57,21 @@ export function Writeups({ bare = false }: { bare?: boolean }) {
                 />
               </div>
 
+              {/* The competition's own mark. It sits on a light chip because
+                  two of the four logos are drawn for a white background and
+                  would vanish on the dark one. */}
+              <div className="-mt-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={w.logo}
+                  alt=""
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  className="h-10 w-10 rounded-md bg-white/95 object-contain p-1"
+                />
+              </div>
+
               <h3 className="text-display text-base font-bold leading-snug text-foreground">
                 {w.name}
               </h3>
