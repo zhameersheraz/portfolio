@@ -28,7 +28,7 @@ export function Writeups({ bare = false }: { bare?: boolean }) {
           index="05"
           label="Write-ups"
           title="The solves, written up"
-          description={`${WRITEUP_TOTAL.toLocaleString("en-US")} CTF write-ups across ${WRITEUPS.length} competitions. Each one has the background you need, the solve step by step, the terminal session, and what went wrong on the way.`}
+          description={`${WRITEUP_TOTAL.toLocaleString("en-US")} CTF write-ups from four platforms. Each one has the background you need, the solve step by step, the terminal session, and what went wrong on the way.`}
         />
       )}
 
