@@ -72,7 +72,11 @@ export function Writeups({ bare = false }: { bare?: boolean }) {
                 />
               </div>
 
-              <h3 className="text-display text-base font-bold leading-snug text-foreground">
+              {/* Small display heading, so it gets the small display
+                  tracking. The tight tracking belongs to the big headings;
+                  at sixteen pixels it closes the letterforms and the names
+                  stop reading cleanly. */}
+              <h3 className="text-display-sm text-base font-bold leading-snug text-foreground">
                 {w.name}
               </h3>
 
@@ -80,7 +84,15 @@ export function Writeups({ bare = false }: { bare?: boolean }) {
                 {w.note}
               </p>
 
-              <div className="mt-auto flex items-baseline gap-2 pt-2">
+              {/* The category list is the bottom anchor and the count goes
+                  last, so every card in the row puts its number on the same
+                  line. The list length varies from card to card, so with the
+                  count above it the number moved up or down with it. */}
+              <p className="mt-auto pt-2 font-mono text-[10px] leading-relaxed text-muted-foreground">
+                {w.categories}
+              </p>
+
+              <div className="flex items-baseline gap-2">
                 <span className="font-display text-2xl leading-none text-foreground">
                   {w.writeups}
                 </span>
@@ -88,10 +100,6 @@ export function Writeups({ bare = false }: { bare?: boolean }) {
                   write-ups
                 </span>
               </div>
-
-              <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">
-                {w.categories}
-              </p>
             </a>
           </Reveal>
         ))}
