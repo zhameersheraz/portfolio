@@ -547,6 +547,17 @@ export const CERTS: Cert[] = [
     link: "https://pointeroverflowctf.com/verify/POCTF-2026-02781",
     aspect: 1.294,
   },
+  {
+    id: "raijin-ctf-2026",
+    title: "Raijin CTF 2026 - 61 solves, rank 108",
+    issuer: "Raijin CTF Team",
+    issued: "Dec 2026",
+    image: "/certs/raijin-ctf-2026.jpg",
+    // The event runs on CTFd and the certificate page sits behind a login,
+    // so there is no public verification link to hand out. The card opens
+    // the certificate itself and says so.
+    aspect: 1.414,
+  },
 ] as const;
 
 export type Competition = {

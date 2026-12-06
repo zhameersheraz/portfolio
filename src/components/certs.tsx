@@ -55,7 +55,7 @@ export function Certs() {
               <span className="font-mono">{cert.issued}</span>
             </div>
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors group-hover:text-foreground">
-              Verify ↗
+              {cert.link ? "Verify ↗" : "Certificate ↗"}
             </p>
           </div>
           </a>
