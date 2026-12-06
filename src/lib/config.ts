@@ -549,13 +549,14 @@ export const CERTS: Cert[] = [
   },
   {
     id: "raijin-ctf-2026",
-    title: "Raijin CTF 2026 - 61 solves, rank 108",
+    title: "Raijin CTF 2026 - Solo, 18th of 116 teams",
     issuer: "Raijin CTF Team",
     issued: "Dec 2026",
     image: "/certs/raijin-ctf-2026.jpg",
     // The event runs on CTFd and the certificate page sits behind a login,
     // so there is no public verification link to hand out. The card opens
     // the certificate itself and says so.
+    // The certificate reads rank 18, score 11000, 61 solves, player zshrc.
     aspect: 1.414,
   },
 ] as const;
