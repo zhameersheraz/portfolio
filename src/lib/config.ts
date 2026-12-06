@@ -59,6 +59,34 @@ export const NAV = [
 
 export const PROJECTS = [
   {
+    slug: "pasok",
+    title: "PASOK - a weekly CTF league",
+    repo: "zhameersheraz/PASOK-ctf",
+    href: "https://github.com/zhameersheraz/PASOK-ctf",
+    demo: "https://pasok.tampugao.workers.dev",
+    demoLabel: "Live Site",
+    summary:
+      "The write-up repositories are where the solves are recorded, and a write-up is only useful to someone who has not solved it yet. PASOK turns that into a weekly league: three challenges a week, each generated fresh from a technique that was solved in a real Philippine CTF, a live board, no account, and the write-up when the batch closes. The instances are made by the same generator that checks the flags, so the same technique never comes with the same ciphertext twice.",
+    tags: [
+      "Cloudflare Workers",
+      "KV",
+      "CTF",
+      "Cryptography",
+      "JavaScript",
+      "Static Site",
+    ],
+    categories: [
+      "CTF",
+      "Cryptography",
+      "Education",
+      "Full-stack",
+      "Community",
+    ],
+    language: "JavaScript",
+    featured: true,
+    art: "/art/pasok.jpg",
+  },
+  {
     slug: "ubimap",
     title: "UbiMap - NASA-guided ube rotation planning",
     repo: "zhameersheraz/ubimap",
