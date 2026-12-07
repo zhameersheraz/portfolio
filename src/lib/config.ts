@@ -565,6 +565,16 @@ export const CERTS: Cert[] = [
     aspect: 1.414,
   },
   {
+    id: "tuctf-2026",
+    title: "TUCTF 26 - Solo, 25th of 748 overall, 9th of 243 in Other",
+    issuer: "University of Tulsa CTF Club",
+    issued: "Dec 2026",
+    image: "/certs/tuctf-2026.png",
+    // The scoreboard on the CTFd instance needs a login, so there is no
+    // public page to link to and the card opens the certificate itself.
+    aspect: 1.294,
+  },
+  {
     id: "poctf-2026",
     title: "Pointer Overflow CTF 2026 - Participant and Solver",
     issuer: "University of Wisconsin - Stevens Point",
