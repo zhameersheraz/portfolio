@@ -565,6 +565,17 @@ export const CERTS: Cert[] = [
     aspect: 1.414,
   },
   {
+    id: "l3m0n-ctf-2026",
+    title: "L3m0n CTF 2026 Qualifiers - Participant and Solver",
+    issuer: "TIFAC-CORE, Amrita Vishwa Vidyapeetham",
+    issued: "Nov 2026",
+    image: "/certs/l3m0n-2026.png",
+    // The certificate carries a code and the portal resolves it to this
+    // page, which names the holder and confirms the certificate is genuine.
+    link: "https://verify.l3m0nctf.xyz/L3M0N26-PAR-PPCHQ",
+    aspect: 1.414,
+  },
+  {
     id: "tuctf-2026",
     title: "TUCTF 26 - Solo, 25th of 748 overall, 9th of 243 in Other",
     issuer: "University of Tulsa CTF Club",
