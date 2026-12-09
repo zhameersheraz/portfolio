@@ -277,7 +277,7 @@ export const PROJECTS = [
  * stay private for now.
  *
  * The counts are the number of write-ups in each repo. The JerseyCTF one
- * also carries the placement, because a 42nd place out of 398 teams on an
+ * also carries the placement, because a 42nd place out of 300+ teams on an
  * international CTF is worth stating plainly.
  */
 export type WriteupRepo = {
@@ -303,7 +303,7 @@ export const WRITEUPS: WriteupRepo[] = [
     writeups: 69,
     categories:
       "Crypto, Exploit, Forensics, Game Hacking, Misc, OSINT, Reverse, Stego, Web",
-    note: "Solo entry, all 69 challenges solved. 21st of 1752 teams.",
+    note: "Solo entry, all 69 challenges solved. 21st of 1000+ teams.",
   },
   {
     slug: "picoctf",
@@ -326,7 +326,7 @@ export const WRITEUPS: WriteupRepo[] = [
     logo: "/ctf/jerseyctf.png",
     writeups: 29,
     categories: "Forensics, Crypto, Web, Bin, Misc, OSINT",
-    note: "Team seraphwn placed 42nd out of 398 teams in JerseyCTF VI.",
+    note: "Team seraphwn placed 42nd out of 300+ teams in JerseyCTF VI.",
   },
   {
     slug: "cybertalents",
@@ -386,6 +386,14 @@ export const STATS = {
   githubHandle: "zhameersheraz",
 } as const;
 
+/**
+ * A certificate.
+ *
+ * Where a title carries the size of the field it gives it as a floor with a
+ * plus, "100+ teams", never as the exact count. The certificate image on the
+ * card already shows the exact figure, and the title does not need to repeat
+ * it in text.
+ */
 export type Cert = {
   id: string;
   title: string;
@@ -558,7 +566,7 @@ export const CERTS: Cert[] = [
   },
   {
     id: "redreaper-2026",
-    title: "RedReaper Qualification 2026 - Rank 182 of 369 globally",
+    title: "RedReaper Qualification 2026 - Rank 182 of 300+ globally",
     issuer: "Zeraxis",
     issued: "Nov 2026",
     image: "/certs/redreaper-2026.jpg",
@@ -577,7 +585,7 @@ export const CERTS: Cert[] = [
   },
   {
     id: "tuctf-2026",
-    title: "TUCTF 26 - Solo, 25th of 748 overall, 9th of 243 in Other",
+    title: "TUCTF 26 - Solo, 25th of 700+ overall, 9th of 200+ in Other",
     issuer: "University of Tulsa CTF Club",
     issued: "Dec 2026",
     image: "/certs/tuctf-2026.png",
@@ -598,7 +606,7 @@ export const CERTS: Cert[] = [
   },
   {
     id: "raijin-ctf-2026",
-    title: "Raijin CTF 2026 - Solo, 18th of 116 teams",
+    title: "Raijin CTF 2026 - Solo, 18th of 100+ teams",
     issuer: "Raijin CTF Team",
     issued: "Dec 2026",
     image: "/certs/raijin-ctf-2026.jpg",
