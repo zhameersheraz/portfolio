@@ -34,14 +34,17 @@ import { cn } from "@/lib/utils";
    which runs before the first paint. Nothing here decides whether the intro
    plays, only how it plays once it is on the screen. */
 
-/* Four seconds, counted from the navigation start rather than from hydration.
-   The old ceiling was six seconds counted from when this effect ran, so on a
-   slow connection the intro sat on top of the page for the whole hydration
-   delay plus the full six seconds after it, and it kept swallowing every
-   click the visitor made in the meantime. */
-const HARD_MS = 4000;
+/* The transcript runs about three seconds. The ceiling sits far above it so a
+   cold load can never cut the typing short, and it exists only as a backstop
+   for a device that cannot paint the animation at all. */
+const HARD_MS = 15000;
+/* After the last line, the overlay waits this long for the page's own load
+   event before it gives up waiting and reveals the site anyway. */
+const READY_WAIT_MS = 6000;
+/* The beat on the last line, so "SYSTEM ONLINE" registers before the fade. */
+const HOLD_MS = 420;
 /* Milliseconds per character. Slow enough to read as typing, fast enough that
-   the whole transcript still lands inside the ceiling. */
+   the whole transcript still lands well inside the ceiling. */
 const CHAR_MS = 12;
 /* The beat between one line and the next. */
 const GAP_MS = 70;
@@ -79,7 +82,7 @@ const SCRIPT: Step[] = [
   },
   {
     kind: "out",
-    text: `[+] Loading ${WRITEUP_TOTAL} write-ups from ${WRITEUPS.length} platforms...`,
+    text: `[+] Loading ${WRITEUP_TOTAL} write-ups from ${WRITEUPS.length} sources...`,
     tone: "ok",
   },
   {
@@ -87,10 +90,18 @@ const SCRIPT: Step[] = [
     text: `[+] Loading ${CERTS.length} certifications...`,
     tone: "ok",
   },
-  { kind: "cmd", text: `${PROMPT}# ./verify.sh` },
+  { kind: "cmd", text: `${PROMPT}# ./scan_sources.sh` },
+  {
+    kind: "out",
+    text: `[+] Checking ${WRITEUPS.length} sources...`,
+    tone: "ok",
+  },
+  { kind: "out", text: "[+] Indexing write-up folders...", tone: "ok" },
   { kind: "out", text: "[OK] Manifest complete", tone: "ok" },
   { kind: "cmd", text: `${PROMPT}# ./boot.sh` },
   { kind: "out", text: "> CONNECTION ESTABLISHED", tone: "ok" },
+  { kind: "cmd", text: `${PROMPT}# ./handshake.sh` },
+  { kind: "out", text: "> SYSTEM ONLINE", tone: "ok" },
 ];
 
 const TONE_CLASS: Record<Tone, string> = {
@@ -153,13 +164,25 @@ export function Preloader() {
     let progress = 0;
     let shownPct = -1;
     let ended = false;
+    let doneAt = 0;
     const transcript: Line[] = [];
 
+    // Ending the intro means two things at once: the transcript is complete,
+    // and the page underneath is ready to be looked at. Any line the sequence
+    // did not reach is printed now, so the transcript never stops in the
+    // middle of a sentence, whether the visitor skipped it or the ceiling
+    // caught it.
     const finish = () => {
       if (ended) return;
       ended = true;
       cancelAnimationFrame(raf);
-      transcript.push({ text: "> SYSTEM ONLINE", tone: "ok" });
+      for (let i = step; i < SCRIPT.length; i++) {
+        const s = SCRIPT[i];
+        transcript.push({
+          text: s.text,
+          tone: s.kind === "cmd" ? "cmd" : (s.tone ?? "out"),
+        });
+      }
       setLines([...transcript]);
       setPartial(null);
       setPct(100);
@@ -171,15 +194,6 @@ export function Preloader() {
     // jump straight to the page, because a terminal that stops mid sentence
     // reads as a broken page rather than as a skipped animation.
     skipRef.current = () => {
-      for (let i = step; i < SCRIPT.length; i++) {
-        const s = SCRIPT[i];
-        transcript.push({
-          text: s.text,
-          tone: s.kind === "cmd" ? "cmd" : (s.tone ?? "out"),
-        });
-      }
-      setLines([...transcript]);
-      setPartial(null);
       finish();
     };
 
@@ -229,13 +243,35 @@ export function Preloader() {
       }
 
       // performance.now() is measured from the navigation start, not from when
-      // this effect ran. The ceiling used to be counted from hydration, which
+      // this effect ran. The old ceiling was counted from hydration, which
       // meant the overlay could sit on the page for the whole hydration delay
       // on top of its own timeout, and it keeps pointer events the whole time
       // it is up.
       const elapsed = performance.now();
-      const ready = target >= 1 || elapsed >= HARD_MS;
-      if ((step >= SCRIPT.length && ready) || elapsed >= HARD_MS) {
+
+      // The sequence always plays out in full. A cold load used to cut it
+      // short, because the ceiling was counted from the navigation start and
+      // the page had not finished loading yet. Now the transcript runs to its
+      // end, and the overlay then waits for the page to be genuinely ready
+      // before it hands over, so a visitor never gets a half drawn page and
+      // never gets a half typed terminal.
+      if (step >= SCRIPT.length) {
+        if (!doneAt) doneAt = elapsed;
+        const settled = elapsed - doneAt;
+        if (target >= 1 && settled >= HOLD_MS) {
+          finish();
+          return;
+        }
+        if (settled >= READY_WAIT_MS) {
+          finish();
+          return;
+        }
+      }
+
+      // The backstop. Fifteen seconds is far longer than the sequence needs,
+      // so this only fires on a device that cannot paint the animation at
+      // all, and even then the transcript is completed rather than truncated.
+      if (elapsed >= HARD_MS) {
         finish();
         return;
       }
