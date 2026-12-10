@@ -1,9 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CERTS, SITE, STATS, WRITEUPS, WRITEUP_TOTAL } from "@/lib/config";
+import { cn } from "@/lib/utils";
 
 /**
  * Intro overlay.
+ *
+ * A terminal, typing itself to life. A command is typed out character by
+ * character, the answer arrives at once the way real shell output does, and
+ * the next command follows. The transcript is the portfolio's own data, read
+ * from the config, so nothing on the screen is a claim that is not already
+ * true somewhere on the site.
  *
  * The overlay is part of the server HTML. It used to mount on hydration
  * instead, which meant the browser painted the page first and the loader
@@ -13,32 +21,92 @@ import { useEffect, useRef, useState } from "react";
  * already on screen.
  *
  * The page underneath is rendering while this sits on top of it, so nothing
- * here is on the critical path for the hero image or the LCP. The counter
- * tracks real load signals rather than a fixed timer, so a slow connection
- * shows a slow count and a warm cache finishes quickly.
+ * here is on the critical path for the hero image or the LCP. The counter at
+ * the bottom tracks real load signals rather than a fixed timer, so a slow
+ * connection shows a slow count and a warm cache finishes quickly.
  *
  * A hard ceiling means it can never trap the page. An intro that can get
- * stuck is worse than no intro.
+ * stuck is worse than no intro, and a visitor who has already seen it twice
+ * gets a skip control in the corner.
  */
 
-const KEY = "zham:intro-seen";
-const COOLDOWN_MS = 24 * 60 * 60 * 1000;
-const MIN_MS = 900;
+/* The cooldown and the skip decision live in the head script in the document,
+   which runs before the first paint. Nothing here decides whether the intro
+   plays, only how it plays once it is on the screen. */
+
 /* Four seconds, counted from the navigation start rather than from hydration.
    The old ceiling was six seconds counted from when this effect ran, so on a
    slow connection the intro sat on top of the page for the whole hydration
    delay plus the full six seconds after it, and it kept swallowing every
    click the visitor made in the meantime. */
 const HARD_MS = 4000;
+/* Milliseconds per character. Slow enough to read as typing, fast enough that
+   the whole transcript still lands inside the ceiling. */
+const CHAR_MS = 12;
+/* The beat between one line and the next. */
+const GAP_MS = 70;
+const SEGMENTS = 24;
+
+const PROMPT = "zham@portfolio:~";
+
+type Tone = "cmd" | "out" | "ok";
+
+type Step =
+  | { kind: "cmd"; text: string }
+  | { kind: "out"; text: string; tone?: Tone };
+
+type Line = { text: string; tone: Tone };
+
+/**
+ * The transcript.
+ *
+ * Every count in it comes out of the config, so the loader and the site can
+ * never disagree about how many write-ups there are.
+ */
+const SCRIPT: Step[] = [
+  { kind: "cmd", text: `${PROMPT}# whoami` },
+  { kind: "out", text: STATS.githubHandle, tone: "ok" },
+  { kind: "cmd", text: `${PROMPT}# cat profile.txt` },
+  { kind: "out", text: `${SITE.role} · ${SITE.location}` },
+  { kind: "out", text: `"${SITE.tagline}"` },
+  { kind: "cmd", text: `${PROMPT}# ls` },
+  { kind: "out", text: "projects  writeups  certifications  awards  contact" },
+  { kind: "cmd", text: `${PROMPT}# ./load_manifest.sh` },
+  {
+    kind: "out",
+    text: `[+] Loading ${STATS.repos} public repositories...`,
+    tone: "ok",
+  },
+  {
+    kind: "out",
+    text: `[+] Loading ${WRITEUP_TOTAL} write-ups from ${WRITEUPS.length} platforms...`,
+    tone: "ok",
+  },
+  {
+    kind: "out",
+    text: `[+] Loading ${CERTS.length} certifications...`,
+    tone: "ok",
+  },
+  { kind: "cmd", text: `${PROMPT}# ./verify.sh` },
+  { kind: "out", text: "[OK] Manifest complete", tone: "ok" },
+  { kind: "cmd", text: `${PROMPT}# ./boot.sh` },
+  { kind: "out", text: "> CONNECTION ESTABLISHED", tone: "ok" },
+];
+
+const TONE_CLASS: Record<Tone, string> = {
+  cmd: "text-foreground",
+  out: "text-muted-foreground",
+  ok: "text-[hsl(var(--term))]",
+};
 
 type Phase = "playing" | "leaving" | "gone";
 
-const SEGMENTS = 28;
-
 export function Preloader() {
   const [phase, setPhase] = useState<Phase>("playing");
+  const [lines, setLines] = useState<Line[]>([]);
+  const [partial, setPartial] = useState<Line | null>(null);
   const [pct, setPct] = useState(0);
-  const progress = useRef(0);
+  const skipRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,20 +119,21 @@ export function Preloader() {
       return;
     }
 
-    let target = 0.12;    const bump = (to: number) => {
+    let target = 0.12;
+    const bump = (to: number) => {
       target = Math.max(target, to);
     };
 
     const onReady = () => bump(0.34);
     const onFonts = () => bump(0.58);
-    const onLoad = () => bump(0.92);
+    const onLoad = () => bump(1);
 
     // The load event may already have fired by the time this effect runs.
     // React hydrates after the document has loaded often enough that
     // listening for "load" alone leaves the counter stuck below the exit
     // threshold and the overlay never goes away.
     if (document.readyState === "complete") {
-      bump(0.92);
+      bump(1);
     } else {
       document.addEventListener("DOMContentLoaded", onReady);
       window.addEventListener("load", onLoad);
@@ -77,9 +146,87 @@ export function Preloader() {
     }
 
     let raf = 0;
-    const tick = () => {
-      progress.current += (target - progress.current) * 0.09;
-      setPct(Math.round(progress.current * 100));
+    let last = performance.now();
+    let step = 0;
+    let typed = 0;
+    let gap = 0;
+    let progress = 0;
+    let shownPct = -1;
+    let ended = false;
+    const transcript: Line[] = [];
+
+    const finish = () => {
+      if (ended) return;
+      ended = true;
+      cancelAnimationFrame(raf);
+      transcript.push({ text: "> SYSTEM ONLINE", tone: "ok" });
+      setLines([...transcript]);
+      setPartial(null);
+      setPct(100);
+      setPhase("leaving");
+      window.setTimeout(() => setPhase("gone"), 650);
+    };
+
+    // Skip prints the rest of the transcript at once and leaves. It does not
+    // jump straight to the page, because a terminal that stops mid sentence
+    // reads as a broken page rather than as a skipped animation.
+    skipRef.current = () => {
+      for (let i = step; i < SCRIPT.length; i++) {
+        const s = SCRIPT[i];
+        transcript.push({
+          text: s.kind === "cmd" ? s.text : s.text,
+          tone: s.kind === "cmd" ? "cmd" : (s.tone ?? "out"),
+        });
+      }
+      setLines([...transcript]);
+      setPartial(null);
+      finish();
+    };
+
+    // The ceiling on a timer rather than on a frame. A browser tab that is
+    // not on screen has its animation frames throttled to a crawl, so a
+    // visitor who opened the site in a background tab would otherwise be
+    // looking at a loader that never advances and never leaves.
+    const ceiling = window.setTimeout(() => finish(), HARD_MS);
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 120);
+      last = now;
+
+      // The counter is the page's real progress, not the animation's. The
+      // animation can finish early on a warm cache and the counter can lag on
+      // a cold one, and the overlay leaves when both are done.
+      progress += (target - progress) * 0.09;
+      const rounded = Math.round(progress * 100);
+      if (rounded !== shownPct) {
+        shownPct = rounded;
+        setPct(rounded);
+      }
+
+      if (step < SCRIPT.length) {
+        const s = SCRIPT[step];
+        if (gap > 0) {
+          gap -= dt;
+        } else if (s.kind === "cmd") {
+          typed += dt / CHAR_MS;
+          const n = Math.floor(typed);
+          if (n >= s.text.length) {
+            transcript.push({ text: s.text, tone: "cmd" });
+            setLines([...transcript]);
+            setPartial(null);
+            typed = 0;
+            step += 1;
+            gap = GAP_MS;
+          } else {
+            setPartial({ text: s.text.slice(0, n), tone: "cmd" });
+          }
+        } else {
+          transcript.push({ text: s.text, tone: s.tone ?? "out" });
+          setLines([...transcript]);
+          step += 1;
+          gap = GAP_MS;
+        }
+      }
 
       // performance.now() is measured from the navigation start, not from when
       // this effect ran. The ceiling used to be counted from hydration, which
@@ -87,13 +234,9 @@ export function Preloader() {
       // on top of its own timeout, and it keeps pointer events the whole time
       // it is up.
       const elapsed = performance.now();
-      const ready = target >= 0.92 || elapsed >= HARD_MS;
-      if (ready && elapsed >= MIN_MS) {
-        setPct(100);
-        window.removeEventListener("load", onLoad);
-        document.removeEventListener("DOMContentLoaded", onReady);
-        setPhase("leaving");
-        window.setTimeout(() => setPhase("gone"), 650);
+      const ready = target >= 1 || elapsed >= HARD_MS;
+      if ((step >= SCRIPT.length && ready) || elapsed >= HARD_MS) {
+        finish();
         return;
       }
       raf = requestAnimationFrame(tick);
@@ -102,6 +245,8 @@ export function Preloader() {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(ceiling);
+      skipRef.current = null;
       window.removeEventListener("load", onLoad);
       document.removeEventListener("DOMContentLoaded", onReady);
     };
@@ -114,15 +259,24 @@ export function Preloader() {
 
   return (
     <div
-      aria-hidden={leaving ? true : undefined}
-      role="status"
-      aria-live="polite"
       className={[
         "intro fixed inset-0 z-[100] overflow-hidden bg-background",
         "transition-opacity duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
         leaving ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100",
       ].join(" ")}
     >
+      {/* The screen itself. A faint grid, because a terminal on a blank page
+          reads as a page with text on it. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, hsl(var(--foreground) / 0.045) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--foreground) / 0.045) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+        }}
+      />
+
       {/* Scanlines. Two pixels on, two off. At this opacity it reads as a
           screen rather than as stripes. */}
       <div
@@ -134,14 +288,29 @@ export function Preloader() {
         }}
       />
 
+      {/* The dot field. The transcript fills from the bottom, so most of the
+          screen is empty until it does, and an empty black rectangle reads as
+          a broken page. A sparse field of dots gives the emptiness a texture
+          to sit on. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at center, hsl(var(--foreground) / 0.14) 0.9px, transparent 1.05px)",
+          backgroundSize: "112px 112px",
+          backgroundPosition: "28px 28px",
+        }}
+      />
+
       {/* The soft halo. Same idea as the one behind the portrait. */}
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.07] blur-3xl"
       />
 
-      {/* Instrument corners. Four brackets, the kind of thing printed on a
-          camera viewfinder. */}
+      {/* Instrument corners. The four brackets from the rest of the site, so
+          the loader belongs to the same object as the page it covers. */}
       {(
         [
           "left-4 top-4 border-l border-t",
@@ -157,71 +326,76 @@ export function Preloader() {
         />
       ))}
 
-      <div
-        className={[
-          "relative flex h-full flex-col items-center justify-center px-6",
-          "transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
-          leaving ? "scale-[1.05] opacity-0" : "scale-100 opacity-100",
-        ].join(" ")}
-      >
-        {/* Wordmark with the channel separation. Two text-shadows in red and
-            cyan is the whole trick: the glyphs look like they are printing
-            with the channels out of register. */}
-        <span
-          className="font-masthead text-[1.15rem] font-semibold uppercase tracking-[0.42em] text-foreground animate-glitch-jitter"
-          style={{
-            textShadow:
-              "-2px 0 hsl(340 90% 60% / 0.85), 2px 0 hsl(190 95% 55% / 0.85)",
-          }}
-        >
-          zham
-        </span>
-
-        {/* Counter, inside a bracket frame. */}
-        <div className="relative mt-10 flex h-24 w-36 items-center justify-center border border-border/80">
-          <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-foreground/70" aria-hidden />
-          <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-foreground/70" aria-hidden />
-          <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-foreground/70" aria-hidden />
-          <span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-foreground/70" aria-hidden />
-          <span className="font-display text-[2.75rem] font-medium leading-none tracking-[-0.04em] text-foreground tabular-nums">
-            {String(pct).padStart(3, "0")}
+      <div className="relative mx-auto flex h-full w-full max-w-4xl flex-col px-6 py-8 sm:px-10 sm:py-10">
+        {/* The window bar. Three squares and a title, the way a terminal
+            looks before it has said anything. */}
+        <div className="flex items-center gap-2 border-b border-border/60 pb-3">
+          <span aria-hidden className="h-2 w-2 bg-[hsl(var(--term))]" />
+          <span aria-hidden className="h-2 w-2 bg-foreground/45" />
+          <span aria-hidden className="h-2 w-2 bg-foreground/20" />
+          <span className="ml-2 font-mono text-[11px] tracking-[0.18em] text-muted-foreground">
+            {PROMPT}
           </span>
         </div>
 
-        {/* Segmented progress. Discrete blocks read as a machine counting down
-            rather than as a browser progress bar. */}
-        <div className="mt-9 flex w-full max-w-sm items-center gap-[3px]" aria-hidden>
-          {Array.from({ length: SEGMENTS }).map((_, i) => (
-            <span
-              key={i}
-              className="h-3 flex-1 transition-colors duration-150"
-              style={{
-                backgroundColor:
-                  i < lit ? "hsl(var(--foreground))" : "hsl(var(--border))",
-                opacity: i < lit ? 0.9 : 0.55,
-              }}
-            />
-          ))}
+        {/* The transcript. It fills from the bottom and the oldest lines are
+            pushed out of the top, the way a terminal scrolls. */}
+        <div className="relative min-h-0 flex-1 overflow-hidden py-6">
+          <div
+            aria-hidden
+            className="flex h-full flex-col justify-end gap-[7px] font-mono text-[12px] leading-relaxed sm:text-[13px]"
+          >
+            {lines.map((l, i) => (
+              <span key={i} className={cn("block", TONE_CLASS[l.tone])}>
+                {l.text}
+              </span>
+            ))}
+            {partial && (
+              <span className={cn("block", TONE_CLASS[partial.tone])}>
+                {partial.text}
+                <span className="animate-blink text-[hsl(var(--term))]">
+                  &#9608;
+                </span>
+              </span>
+            )}
+          </div>
         </div>
 
-        <div className="mt-4 flex w-full max-w-sm items-baseline justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-            {leaving ? "Ready" : "Loading"}
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-            Portfolio
-          </span>
+        {/* The counter, in the language of the rest of the site: a bar, a
+            label and a number, all in the instrument face. */}
+        <div className="border-t border-border/60 pt-3">
+          <div className="flex items-baseline justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            <span>{leaving ? "Online" : "Initializing"}</span>
+            <span>{SITE.navName}</span>
+          </div>
+          <div className="mt-2 font-mono text-[12px]">
+            <span className="text-[hsl(var(--term))]">{"\u2588".repeat(lit)}</span>
+            <span className="text-foreground/25">
+              {"\u2591".repeat(Math.max(0, SEGMENTS - lit))}
+            </span>
+            <span className="ml-3 tabular-nums text-muted-foreground">
+              {String(pct).padStart(3, "0")}%
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* One horizontal tear that sweeps across on a loop. A single moving
-          fault line is enough to say "signal" without turning the screen into
-          a noise generator. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 h-[2px] animate-glitch-sweep bg-accent/50"
-        style={{ top: "38%" }}
-      />
+      {/* The skip. A visitor who has seen this once does not need to see it
+          again, and the corner is the only part of the screen that belongs
+          to the visitor rather than to the animation. */}
+      <button
+        type="button"
+        onClick={() => skipRef.current?.()}
+        className="absolute bottom-8 right-8 border border-border/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        [ skip ]
+      </button>
+
+      {/* The transcript itself is decoration. This is the part a screen
+          reader says out loud. */}
+      <p role="status" className="sr-only">
+        {leaving ? "Portfolio ready." : "Loading the portfolio."}
+      </p>
     </div>
   );
 }

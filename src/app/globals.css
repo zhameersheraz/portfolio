@@ -45,6 +45,12 @@
 
     --radius: 0.625rem;
 
+    /* The intro terminal. The light theme has no signal colour of its own,
+       but a terminal transcript needs one to separate the running output
+       from the commands, so the loader gets a deep teal that reads on paper.
+       The dark theme already has its cyan, and this is the same one. */
+    --term: 192 88% 30%;
+
     /* One easing curve for every piece of motion on the site. It was
        written out longhand in a dozen places, which meant a change would
        have to be found and edited a dozen times. One token, one curve. */
@@ -91,6 +97,9 @@
     --ring: 188 94% 52%;
 
     --shadow: 220 60% 1%;
+
+    /* The intro terminal, in the dark theme's own cyan. */
+    --term: 188 94% 52%;
   }
 
   * {
