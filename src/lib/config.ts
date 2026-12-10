@@ -290,9 +290,28 @@ export type WriteupRepo = {
   writeups: number;
   categories: string;
   note: string;
+  /**
+   * "platform" for a site that runs challenges all year, "event" for one
+   * competition. Only the Raijin set is an event, and the two are counted
+   * apart so the section can say which is which.
+   */
+  kind?: "platform" | "event";
 };
 
 export const WRITEUPS: WriteupRepo[] = [
+  {
+    slug: "raijin-ctf-2026",
+    name: "Raijin CTF 2026 Write-ups",
+    ctf: "Raijin CTF 2026",
+    repo: "zhameersheraz/Raijin-CTF-2026-Writeups",
+    href: "https://github.com/zhameersheraz/Raijin-CTF-2026-Writeups",
+    logo: "/ctf/raijin.png",
+    writeups: 45,
+    categories:
+      "Pwn, Forensics, Web, OSINT, Rev, Crypto, Hardware, Misc, Mobile, Cloud",
+    note: "Solo entry, 61 solves, 18th of 100+ teams. 45 of the 61 written up.",
+    kind: "event",
+  },
   {
     slug: "pointeroverflow",
     name: "Pointer Overflow 2026 Write-ups",
@@ -353,6 +372,13 @@ export const WRITEUPS: WriteupRepo[] = [
 ];
 
 export const WRITEUP_TOTAL = WRITEUPS.reduce((n, w) => n + w.writeups, 0);
+
+/* The platform count and the event count, kept apart because they are not the
+   same kind of thing. Five platforms host challenges all year. The Raijin
+   set is one competition, and saying six platforms would be a claim the
+   first five cannot support. */
+export const WRITEUP_PLATFORMS = WRITEUPS.filter((w) => w.kind !== "event").length;
+export const WRITEUP_EVENTS = WRITEUPS.filter((w) => w.kind === "event").length;
 
 export const SKILLS = [
   {

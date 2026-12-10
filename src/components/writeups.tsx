@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/about";
 import { Reveal } from "@/components/reveal";
-import { WRITEUPS, WRITEUP_TOTAL } from "@/lib/config";
+import { WRITEUPS, WRITEUP_TOTAL, WRITEUP_PLATFORMS, WRITEUP_EVENTS } from "@/lib/config";
 
 /**
  * The write-ups.
@@ -28,7 +28,7 @@ export function Writeups({ bare = false }: { bare?: boolean }) {
           index="05"
           label="Write-ups"
           title="The solves, written up"
-          description={`${WRITEUP_TOTAL.toLocaleString("en-US")} CTF write-ups from ${WRITEUPS.length} platforms. Each one has the background you need, the solve step by step, the terminal session, and what went wrong on the way.`}
+          description={`${WRITEUP_TOTAL.toLocaleString("en-US")} CTF write-ups from ${WRITEUP_PLATFORMS} platforms and ${WRITEUP_EVENTS} CTF event${WRITEUP_EVENTS === 1 ? "" : "s"}. Each one has the background you need, the solve step by step, and what went wrong on the way. Some carry the terminal session from the machine it was solved on.`}
         />
       )}
 
