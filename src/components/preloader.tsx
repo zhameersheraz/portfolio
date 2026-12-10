@@ -174,7 +174,7 @@ export function Preloader() {
       for (let i = step; i < SCRIPT.length; i++) {
         const s = SCRIPT[i];
         transcript.push({
-          text: s.kind === "cmd" ? s.text : s.text,
+          text: s.text,
           tone: s.kind === "cmd" ? "cmd" : (s.tone ?? "out"),
         });
       }
