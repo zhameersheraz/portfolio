@@ -292,13 +292,25 @@ export type WriteupRepo = {
   note: string;
   /**
    * "platform" for a site that runs challenges all year, "event" for one
-   * competition. Only the Raijin set is an event, and the two are counted
-   * apart so the section can say which is which.
+   * competition. Raijin and ASEAN StarQuest are one-off competitions, and the
+   * two are counted apart so the section can say which is which.
    */
   kind?: "platform" | "event";
 };
 
 export const WRITEUPS: WriteupRepo[] = [
+  {
+    slug: "asean-starquest-2026",
+    name: "ASEAN StarQuest CTF 2026 Write-ups",
+    ctf: "ASEAN StarQuest 2026",
+    repo: "zhameersheraz/ASEAN-StarQuest-2026-Writeups",
+    href: "https://zhameersheraz.github.io/ASEAN-StarQuest-2026-Writeups/",
+    logo: "/ctf/asean-starquest.png",
+    writeups: 16,
+    categories: "Crypto, Stego, Forensics, Mobile, Rev, Web",
+    note: "Solo entry. Sixteen challenges solved across six categories, with the terminal output from each run.",
+    kind: "event",
+  },
   {
     slug: "raijin-ctf-2026",
     name: "Raijin CTF 2026 Write-ups",
@@ -374,9 +386,9 @@ export const WRITEUPS: WriteupRepo[] = [
 export const WRITEUP_TOTAL = WRITEUPS.reduce((n, w) => n + w.writeups, 0);
 
 /* The platform count and the event count, kept apart because they are not the
-   same kind of thing. Five platforms host challenges all year. The Raijin
-   set is one competition, and saying six platforms would be a claim the
-   first five cannot support. */
+   same kind of thing. Five platforms host challenges all year. Raijin and
+   ASEAN StarQuest are single competitions, and saying seven platforms would be
+   a claim the first five cannot support. */
 export const WRITEUP_PLATFORMS = WRITEUPS.filter((w) => w.kind !== "event").length;
 export const WRITEUP_EVENTS = WRITEUPS.filter((w) => w.kind === "event").length;
 
@@ -408,7 +420,7 @@ export const SKILLS = [
 ] as const;
 
 export const STATS = {
-  repos: 30,
+  repos: 31,
   githubHandle: "zhameersheraz",
 } as const;
 
