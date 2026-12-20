@@ -91,9 +91,11 @@ time, is to self-host the fonts and drop the network fetch from the build.
 
 Live and healthy as of the last commit. The write-ups section carries seven
 sources: five platforms and three CTF event sets (ASEAN StarQuest 2026, Raijin
-CTF 2026 and BackdoorCTF 2026), 689 write-ups in total. The BackdoorCTF set
-lives on its own static site at backdoorctf-2026-writeups.pages.dev (Cloudflare
-Pages, repo zhameersheraz/BackdoorCTF-2026-Writeups), linked from its card.
+CTF 2026 and BackdoorCTF 2026), 689 write-ups in total. The BackdoorCTF and
+ASEAN StarQuest sets each live on their own static Cloudflare Pages site
+(backdoorctf-2026-writeups.pages.dev and asean-starquest-2026-writeups.pages.dev,
+repos zhameersheraz/BackdoorCTF-2026-Writeups and
+zhameersheraz/ASEAN-StarQuest-2026-Writeups), linked from their cards.
 The intro overlay is a typing terminal that plays in full and hands
 over only when the page is ready. The custom cursor has no blend mode, so it
 does not smear on scroll.

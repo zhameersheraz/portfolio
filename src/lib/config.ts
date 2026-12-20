@@ -316,7 +316,7 @@ export const WRITEUPS: WriteupRepo[] = [
     name: "ASEAN StarQuest CTF 2026 Write-ups",
     ctf: "ASEAN StarQuest 2026",
     repo: "zhameersheraz/ASEAN-StarQuest-2026-Writeups",
-    href: "https://zhameersheraz.github.io/ASEAN-StarQuest-2026-Writeups/",
+    href: "https://asean-starquest-2026-writeups.pages.dev/",
     logo: "/ctf/asean-starquest.png",
     writeups: 16,
     categories: "Crypto, Stego, Forensics, Mobile, Rev, Web",
