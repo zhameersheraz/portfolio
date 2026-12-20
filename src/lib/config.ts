@@ -300,6 +300,18 @@ export type WriteupRepo = {
 
 export const WRITEUPS: WriteupRepo[] = [
   {
+    slug: "backdoorctf-2026",
+    name: "BackdoorCTF 2026 Write-ups",
+    ctf: "BackdoorCTF 2026",
+    repo: "zhameersheraz/BackdoorCTF-2026-Writeups",
+    href: "https://backdoorctf-2026-writeups.pages.dev/",
+    logo: "/ctf/backdoorctf.png",
+    writeups: 15,
+    categories: "Misc, Pwn, Crypto, Rev, Web",
+    note: "Solo entry, 15 of 30 solved, 4,630 points, 153rd of 900+ teams. All 15 written up.",
+    kind: "event",
+  },
+  {
     slug: "asean-starquest-2026",
     name: "ASEAN StarQuest CTF 2026 Write-ups",
     ctf: "ASEAN StarQuest 2026",

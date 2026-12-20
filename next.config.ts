@@ -22,4 +22,9 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
+// Bindings for `next dev` only. During `next build` this pulled Miniflare into
+// the build and failed on machines where its temp dir is not writable; the
+// production worker gets its bindings from OpenNext's entrypoint instead.
+if (process.env.NODE_ENV === "development") {
+  import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+}
