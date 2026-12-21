@@ -10,6 +10,7 @@ import { formatNumber, cn } from "@/lib/utils";
 type RepoStats = {
   stars: number;
   forks: number;
+  created_at: string | null;
   pushed_at: string;
   language: string | null;
   views?: number;
@@ -27,6 +28,7 @@ function useRepoStats(fullName: string) {
           setStats({
             stars: data.stars,
             forks: data.forks,
+            created_at: data.created_at ?? null,
             pushed_at: data.pushed_at,
             language: data.language,
           });
@@ -157,13 +159,16 @@ function ProjectCard({
             <Eye className="h-3 w-3" />
             {formatNumber(views ?? 0)}
           </span>
+          {/* The month the repo was created, not the last push. A card's date
+              should say when the project exists from, and a push (a README
+              typo, a dependency bump) should not rewrite history to today. */}
           <span className="ml-auto">
-            {stats?.pushed_at
-              ? new Date(stats.pushed_at).toLocaleDateString("en", {
+            {stats?.created_at
+              ? new Date(stats.created_at).toLocaleDateString("en", {
                   month: "short",
                   year: "numeric",
                 })
-              : "recent"}
+              : "\u2014"}
           </span>
         </div>
       </div>

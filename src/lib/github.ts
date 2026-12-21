@@ -30,6 +30,7 @@ export type RepoInfo = {
   watchers_count: number;
   language: string | null;
   topics: string[];
+  created_at: string;
   updated_at: string;
   pushed_at: string;
   size: number;
@@ -57,8 +58,9 @@ export type UserInfo = {
  * How long a GitHub answer is good for.
  *
  * Thirty minutes is right for a portfolio: the star and fork counts on a card
- * do not need to be live to the second, and the pushed date is already
- * rounded to the month.
+ * do not need to be live to the second. The card shows the month the repo
+ * was created, which never moves, rather than the last push, which would
+ * turn every card into the month it was last edited.
  */
 const CACHE_SECONDS = 1800;
 
@@ -161,6 +163,7 @@ export async function getRepoStats(owner: string, repo: string) {
     forks: info.forks_count,
     size_kb: info.size,
     language: info.language,
+    created_at: info.created_at,
     updated_at: info.updated_at,
     pushed_at: info.pushed_at,
     topics: info.topics ?? [],
