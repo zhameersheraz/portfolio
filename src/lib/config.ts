@@ -135,7 +135,7 @@ export const PROJECTS = [
     demo: "https://cfg-visualizer-eight.vercel.app",
     demoLabel: "Live Demo",
     summary:
-      "Reverse engineers lose time reconstructing control flow by hand. Drop in any ELF, PE or Mach-O binary and a radare2 backend extracts the per-function CFG, which the frontend lays out in a seeded 3D force simulation you can orbit. Click a node to read its disassembly.",
+      "Reverse engineers lose time reconstructing control flow by hand. Drop in any ELF, PE or Mach-O binary and a radare2 backend extracts the per-function CFG, which the frontend lays out in a seeded 3D force simulation you can orbit. Click a block to read its disassembly, or switch to the call map to see the binary's largest functions as a constellation.",
     tags: [
       "Reverse Engineering",
       "radare2",
