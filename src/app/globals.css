@@ -460,15 +460,22 @@ html.has-custom-cursor [contenteditable="true"] {
    started and the loop has no seam. The edges fade out instead of cutting
    hard, so a line never looks sliced by the viewport.
 
-   Hovering pauses the band so a line can be read. Nothing in it is
-   focusable, so there is no focus state to think about. */
+   The type is set at fifteen pixels and split into two tones: bright for
+   one line, muted for the next, so the band has a beat to it instead of
+   reading as one flat ribbon of grey. A first pass at thirteen pixels in
+   the muted tone looked like a system status bar, not like something the
+   page meant to show.
+
+   Hovering pauses the band so a line can be read, and the hovered line
+   takes the accent colour. Nothing in it is focusable, so there is no
+   focus state to think about. */
 .ticker {
   position: relative;
   overflow: hidden;
   border-top: 1px solid hsl(var(--border));
   border-bottom: 1px solid hsl(var(--border));
   background: hsl(var(--card));
-  padding: 1.05rem 0;
+  padding: 1.25rem 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
@@ -476,7 +483,7 @@ html.has-custom-cursor [contenteditable="true"] {
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 52s linear infinite;
+  animation: ticker-scroll 56s linear infinite;
   will-change: transform;
 }
 
@@ -490,36 +497,58 @@ html.has-custom-cursor [contenteditable="true"] {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.8rem;
   margin: 0;
-  padding: 0 0 0 1.6rem;
+  padding: 0 0 0 1.8rem;
   list-style: none;
 }
 
 .ticker-item {
   display: inline-flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.8rem;
   white-space: nowrap;
   font-family: var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--foreground) / 0.92);
   transition: color 0.2s ease;
 }
 
+.ticker-item:nth-child(even) {
+  color: hsl(var(--muted-foreground));
+}
+
 .ticker-item:hover {
-  color: hsl(var(--foreground));
+  color: hsl(var(--accent));
 }
 
 .ticker-mark {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   flex-shrink: 0;
   background: hsl(var(--accent));
   transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .ticker {
+    padding: 1rem 0;
+  }
+  .ticker-list,
+  .ticker-item {
+    gap: 1.2rem;
+  }
+  .ticker-list {
+    padding-left: 1.2rem;
+  }
+  .ticker-item {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
 }
 
 @keyframes ticker-scroll {
