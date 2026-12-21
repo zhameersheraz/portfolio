@@ -234,8 +234,10 @@ export const PROJECTS = [
     title: "Cloud Security",
     repo: "zhameersheraz/cloud-security",
     href: "https://github.com/zhameersheraz/cloud-security",
+    demo: "https://zhameersheraz-cloud-security.vercel.app",
+    demoLabel: "Live Site",
     summary:
-      "A working reference for the misconfigurations that actually get found in AWS, Azure and GCP, written while working through cloud cert prep and pentest practice. Cheatsheet format, so it is usable during an engagement rather than read afterwards.",
+      "A working reference for the misconfigurations that actually get found in AWS, Azure and GCP, written while working through cloud cert prep and pentest practice. 19 findings, 24 copy-ready commands and a filterable tool directory, in cheatsheet format so it is usable during an engagement rather than read afterwards.",
     tags: ["Cloud Security", "AWS", "Azure", "GCP", "Cheatsheet", "Cybersecurity"],
     categories: ["Cloud Security", "Cybersecurity", "Cheatsheet"],
     language: "HTML",

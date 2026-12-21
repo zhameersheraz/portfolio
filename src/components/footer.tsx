@@ -41,9 +41,6 @@ export function Footer() {
             © {year} {SITE.name}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p className="font-mono uppercase tracking-wider">
-              Built with TypeScript + Next.js · Hosted on Cloudflare Workers
-            </p>
             {/* The sound switch lives down here rather than in the nav. It was
                 the one control most visitors would never press, sitting in the
                 best space on the page next to four real links. */}
