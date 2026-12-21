@@ -300,6 +300,18 @@ export type WriteupRepo = {
 
 export const WRITEUPS: WriteupRepo[] = [
   {
+    slug: "bsides-algiers-2026",
+    name: "BSides Algiers 2026 Write-ups",
+    ctf: "BSides Algiers 2026",
+    repo: "zhameersheraz/BSides-Algiers-2026-Writeups",
+    href: "https://bsides-algiers-2026-writeups.pages.dev/",
+    logo: "/ctf/bsides-algiers.png",
+    writeups: 30,
+    categories: "Warmup, Crypto, Web, Reverse, Pwn, Misc",
+    note: "Thirty challenges from the Shellmates × BSides Algiers 2026 CTF, all solved and written up with the terminal output from each run.",
+    kind: "event",
+  },
+  {
     slug: "backdoorctf-2026",
     name: "BackdoorCTF 2026 Write-ups",
     ctf: "BackdoorCTF 2026",
@@ -398,9 +410,9 @@ export const WRITEUPS: WriteupRepo[] = [
 export const WRITEUP_TOTAL = WRITEUPS.reduce((n, w) => n + w.writeups, 0);
 
 /* The platform count and the event count, kept apart because they are not the
-   same kind of thing. Five platforms host challenges all year. Raijin and
-   ASEAN StarQuest are single competitions, and saying seven platforms would be
-   a claim the first five cannot support. */
+   same kind of thing. Five platforms host challenges all year. Raijin,
+   ASEAN StarQuest, BackdoorCTF and BSides Algiers are single competitions,
+   and saying nine platforms would be a claim the first five cannot support. */
 export const WRITEUP_PLATFORMS = WRITEUPS.filter((w) => w.kind !== "event").length;
 export const WRITEUP_EVENTS = WRITEUPS.filter((w) => w.kind === "event").length;
 
