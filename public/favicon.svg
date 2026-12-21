@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Zhameer Sheraz">
-  <!-- Same mark as logo-mark.svg. Explicit colours on purpose: a favicon
-       has no CSS context, so currentColor would resolve to black and the
-       mark would vanish on a dark tab bar. The knockout hole shows whatever
-       is behind it, so it reads on light chrome and dark chrome alike. -->
+  <!-- The same mark as BrandMark: a hexagon with a Z cut through it.
+       Explicit colours on purpose, because a favicon has no CSS context.
+       The mark sits on its own dark tile so it reads on a light tab bar as
+       well as a dark one; bare cyan on white chrome washed out at 16px. The
+       Z is a real hole in the hexagon, so the tile shows through it. -->
   <defs>
     <mask id="hexZFavicon">
       <rect width="64" height="64" fill="#fff"/>
-      <path d="M18 22 H46 L18 42 H46" stroke="#000" stroke-width="7"
-            stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M14 23 H50 L14 41 H50" fill="none" stroke="#000" stroke-width="7"
+            stroke-linecap="butt" stroke-linejoin="miter"/>
     </mask>
   </defs>
-  <path d="M32 3 L58 18 L58 46 L32 61 L6 46 L6 18 Z"
+  <rect width="64" height="64" rx="14" fill="#0B0E14"/>
+  <path d="M32 7.5 L54 20 L54 44 L32 56.5 L10 44 L10 20 Z"
         fill="#12D9F8" mask="url(#hexZFavicon)"/>
 </svg>

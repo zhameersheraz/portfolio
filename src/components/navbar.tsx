@@ -120,7 +120,10 @@ export function Navbar() {
               which read as punctuation and looked like every other dev
               template. The colour comes from the theme, so it is cyan on the
               dark ground and ink on the paper one. */}
-          <BrandMark className="h-7 w-7 shrink-0 text-accent transition-colors group-hover:text-foreground" />
+          <BrandMark
+            id="brandHexNav"
+            className="h-7 w-7 shrink-0 text-accent transition-colors group-hover:text-foreground"
+          />
           <span className="hidden h-5 w-px bg-border sm:block" aria-hidden />
           <span className="eyebrow hidden sm:inline">{SITE.navName}</span>
         </Link>

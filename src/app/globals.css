@@ -341,99 +341,110 @@ html.has-custom-cursor [contenteditable="true"] {
   cursor: auto !important;
 }
 
-/* The pointer mark. Four rounded corner brackets around the cursor, the way
-   crop marks sit around an image in an editor. */
+/* The pointer is two pieces: a dot that sits exactly on the cursor and a
+   ring that follows it on a short leash. The dot answers "where am I" with
+   no delay at all; the ring is what carries the motion and the state. */
 .cursor-pos {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  will-change: transform;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
   transition: opacity 0.18s ease;
 }
 
-.cursor-marks {
+/* The dot. Six pixels, accent colour, with a ring of background painted
+   behind it as a halo. No blend mode: difference blending puts the mark in
+   a render surface of its own, and a render surface over a scrolling
+   document keeps a stale copy of the backdrop, which smeared the mark down
+   the screen. A background-coloured halo keeps it legible over the portrait
+   and over a coloured panel without asking the compositor for a backdrop. */
+.cursor-dot {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-  /* No blend mode on the pointer.
-     Difference blending put the mark in a render surface of its own, and a
-     render surface over a scrolling document keeps a stale copy of the
-     backdrop. Scrolling then re-blended the brackets against where the page
-     used to be, which left a smeared copy of the mark down the screen. The
-     mark now draws in the foreground colour with the background colour
-     dropped behind it as a one pixel halo. That keeps it legible over the
-     portrait and over a coloured panel without asking the compositor for a
-     backdrop at all. */
-  filter: drop-shadow(0 0 1px hsl(var(--background)));
-  transition:
-    opacity 0.2s ease,
-    transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.cursor-mark {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-color: hsl(var(--foreground));
-  border-style: solid;
-  border-width: 0;
-  /* Rounded, not sharp. Sharp right angles read as a drawing of a pointer;
-     rounded ones read as a piece of the interface. */
-  border-radius: 1px 0 0 0;
-}
-
-.cursor-mark--tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; border-radius: 3px 0 0 0; }
-.cursor-mark--tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; border-radius: 0 3px 0 0; }
-.cursor-mark--bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; border-radius: 0 0 0 3px; }
-.cursor-mark--br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; border-radius: 0 0 3px 0; }
-
-/* The hairline in the middle. Without it the exact point is ambiguous. */
-.cursor-core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2px;
-  height: 2px;
-  margin: -1px 0 0 -1px;
-  background: hsl(var(--foreground));
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
   border-radius: 9999px;
-  /* No transition on width, height or margin. Those are layout properties,
-     and animating them re-measures the element on every frame of the
-     pointer move, which is the single most frequent thing that happens on
-     this page. Nothing ever changed the size of this dot, so the three
-     transitions bought nothing and cost a layout pass each. */
-  transition: transform var(--press) var(--ease-out);
+  background: hsl(var(--accent));
+  box-shadow: 0 0 0 1.5px hsl(var(--background));
   will-change: transform;
 }
 
-/* Over something pressable the dot opens up into a small ring. Same
-   information the spinning brackets give, but on the point itself, and
-   it costs a transform rather than a re-measure. */
-.cursor-pos.active .cursor-core {
-  transform: scale(3);
+/* The ring. The element itself is only moved by script; the scaling lives on
+   the inner wrapper so a transform transition never fights the position. */
+.cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  filter: drop-shadow(0 0 1px hsl(var(--background))) drop-shadow(0 0 2px hsl(var(--background)));
+  will-change: transform;
 }
 
-/* Over something pressable the frame turns. It spins slowly and
-   continuously, and the brackets never leave the pointer, so where the
-   pointer is and what it is over are never in doubt. Four seconds a
-   revolution: fast enough to read as movement, slow enough not to be a
-   fidget spinner. */
-.cursor-pos.active .cursor-marks {
-  animation: cursor-spin 4s linear infinite;
+.cursor-ring-scale {
+  width: 100%;
+  height: 100%;
+  transform: scale(0.58);
+  transition: transform 0.3s var(--ease-out);
 }
 
-@keyframes cursor-spin {
-  from {
-    transform: rotate(0deg);
-  }
+.cursor-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cursor-ring-base {
+  fill: none;
+  stroke: hsl(var(--foreground) / 0.4);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.2s ease;
+}
+
+/* The sweep. A three-quarter arc in the accent colour that only appears
+   over something pressable, where it turns slowly. Idle, a still ring with
+   no arc reads as a frame around the dot; active, the arc makes the ring
+   read as a sight lining up on a target. */
+.cursor-ring-arc {
+  fill: none;
+  stroke: hsl(var(--accent));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 28 72;
+  vector-effect: non-scaling-stroke;
+  transform-origin: 22px 22px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor-pos.active .cursor-ring-scale {
+  transform: scale(1);
+}
+
+.cursor-pos.active .cursor-ring-base {
+  stroke: hsl(var(--accent) / 0.5);
+}
+
+.cursor-pos.active .cursor-ring-arc {
+  opacity: 1;
+  animation: cursor-sweep 1.5s linear infinite;
+}
+
+@keyframes cursor-sweep {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Press. The ring pulls in toward the dot for as long as the button is
+   down, so a click is answered in the same gesture. */
+.cursor-pos.down .cursor-ring-scale {
+  transform: scale(0.72);
+  transition-duration: 0.1s;
 }
 
 /* Over a text field the pointer gets out of the way entirely and the native
@@ -442,35 +453,81 @@ html.has-custom-cursor [contenteditable="true"] {
   opacity: 0 !important;
 }
 
-/* The press ring. One shot, then gone. */
-.cursor-pulse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border: 1px solid hsl(var(--foreground));
-  border-radius: 9999px;
-  /* Same reason as the pointer itself: no blend mode, so nothing here needs a
-     backdrop that a scroll can invalidate. */
-  filter: drop-shadow(0 0 1px hsl(var(--background)));
-  opacity: 0;
-  transform: scale(0.3);
+/* ------------------------------------------------------------------ ticker
+   A full-bleed strip of verified facts between the hero and the first
+   section. The track holds two identical copies of the list and slides by
+   half its own width, so the second copy lands exactly where the first one
+   started and the loop has no seam. The edges fade out instead of cutting
+   hard, so a line never looks sliced by the viewport.
+
+   Hovering pauses the band so a line can be read. Nothing in it is
+   focusable, so there is no focus state to think about. */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  padding: 1.05rem 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
-.cursor-pulse--go {
-  animation: cursor-pulse 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 52s linear infinite;
+  will-change: transform;
 }
 
-@keyframes cursor-pulse {
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* The left padding is what keeps the gap across the seam: the last item of
+   one copy ends in a mark, and the next copy starts with this padding. */
+.ticker-list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  list-style: none;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  white-space: nowrap;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  transition: color 0.2s ease;
+}
+
+.ticker-item:hover {
+  color: hsl(var(--foreground));
+}
+
+.ticker-mark {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  background: hsl(var(--accent));
+  transform: rotate(45deg);
+}
+
+@keyframes ticker-scroll {
   from {
-    opacity: 0.8;
-    transform: scale(0.3);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    opacity: 0;
-    transform: scale(4.4);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -563,5 +620,14 @@ html.intro-skip .intro {
   .console-caret {
     animation: none !important;
     opacity: 1 !important;
+  }
+  .ticker {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ticker-track {
+    animation: none !important;
   }
 }

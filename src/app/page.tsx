@@ -1,4 +1,5 @@
 ﻿import { Hero } from "@/components/hero";
+import { Ticker } from "@/components/ticker";
 import { Value } from "@/components/value";
 import { Currently } from "@/components/currently";
 import { StatsStrip } from "@/components/stats-strip";
@@ -12,6 +13,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Ticker />
       <Value />
       <Currently />
       <StatsStrip />

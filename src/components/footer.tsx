@@ -18,7 +18,10 @@ export function Footer() {
             >
               {/* Same mark as the nav. The footer used to carry its own </>
                   text run, which meant two different brands on one page. */}
-              <BrandMark className="h-6 w-6 shrink-0 text-accent transition-colors group-hover:text-foreground" />
+              <BrandMark
+                id="brandHexFooter"
+                className="h-6 w-6 shrink-0 text-accent transition-colors group-hover:text-foreground"
+              />
               <span className="h-4 w-px bg-border" aria-hidden />
               <span className="eyebrow">{SITE.navName}</span>
             </Link>

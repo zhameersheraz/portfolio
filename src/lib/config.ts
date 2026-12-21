@@ -844,3 +844,29 @@ export const VALUE: ValueCase[] = [
     },
   },
 ];
+
+/**
+ * The ticker band under the hero.
+ *
+ * Every line is either counted from the data above or lifted verbatim from a
+ * note in this file. The counts are computed rather than typed so adding a
+ * certificate or a write-up updates the band on its own; a ticker that
+ * quietly disagrees with the rest of the page is worse than no ticker.
+ */
+const BSIDES = WRITEUPS.find((w) => w.slug === "bsides-algiers-2026");
+const CHAMPIONS = COMPETITIONS.filter((c) => c.placement === "Champion");
+const PLATFORMS = WRITEUPS.filter((w) => w.kind !== "event")
+  .map((w) => w.ctf.toUpperCase())
+  .join(" · ");
+
+export const TICKER: string[] = [
+  `${CHAMPIONS.length}× CTF CHAMPION — ${CHAMPIONS.map((c) => c.event.toUpperCase()).join(" · ")}`,
+  `${WRITEUP_TOTAL} WRITE-UPS ACROSS ${WRITEUPS.length} SOURCES`,
+  ...(BSIDES ? [`${BSIDES.ctf.toUpperCase()} · ${BSIDES.writeups} WRITE-UPS`] : []),
+  "RAIJIN CTF 2026 · 18TH OF 100+ TEAMS",
+  "POINTER OVERFLOW · ALL 69 SOLVED · 21ST OF 1000+ TEAMS",
+  `${CERTS.length} CERTIFICATIONS`,
+  `${STATS.repos} PUBLIC REPOS`,
+  "1,600+ CTF CHALLENGES SOLVED",
+  PLATFORMS,
+];
