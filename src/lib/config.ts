@@ -188,7 +188,7 @@ export const PROJECTS = [
     title: "Trash Sorter - AI waste classifier",
     repo: "zhameersheraz/trash-sorter",
     href: "https://github.com/zhameersheraz/trash-sorter",
-    demo: "https://trash-sorter.tampugao.workers.dev/",
+    demo: "https://trash-sorter.pages.dev/",
     demoLabel: "Live Demo",
     summary:
       "Landfills cost local governments P17 to P46 million a day and most households do not segregate at source. A Teachable Machine classifier sorts a piece of waste into recycling, compost or general from the camera, with a confidence score for every class. Runs on the device, no server, no account.",
@@ -802,7 +802,7 @@ export const VALUE: ValueCase[] = [
     who: "Households that pay for a garbage service they do not get value out of.",
     repo: "zhameersheraz/trash-sorter",
     href: "https://github.com/zhameersheraz/trash-sorter",
-    demo: "https://trash-sorter.tampugao.workers.dev/",
+    demo: "https://trash-sorter.pages.dev/",
     source: {
       label: "World Bank / COA",
       href: "https://www.coa.gov.ph/download/5699/solid-waste-management-program/74286/solid-waste-management-program-pao-2023-01.pdf",
