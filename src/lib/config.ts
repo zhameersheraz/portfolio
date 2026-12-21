@@ -252,7 +252,7 @@ export const PROJECTS = [
     demo: "https://kitchendisplay.onrender.com",
     demoLabel: "Live Demo",
     summary:
-      "Order accuracy sits at 85 to 89% and one wrong order costs P18 to P30 in thrown food, remake labour and refunds. Orders move from counter to kitchen to table over a live socket, with server, kitchen and admin roles, thermal ticket printing, and migrations that repair themselves.",
+      "Order accuracy sits at 85 to 89% and one wrong order costs P18 to P30 in thrown food, remake labour and refunds. KDS puts the pass on a screen: orders move from counter to kitchen to table over a live socket, every ticket carries a wait clock, and server, kitchen and admin roles, thermal printing and self-healing migrations keep service moving.",
     tags: ["JavaScript", "React", "Express", "Socket.IO", "SQLite", "Real-time", "RBAC"],
     categories: [
       "Full-stack",
