@@ -270,6 +270,8 @@ export const PROJECTS = [
     title: "promptprobe - LLM prompt-injection red team",
     repo: "zhameersheraz/promptprobe",
     href: "https://github.com/zhameersheraz/promptprobe",
+    demo: "https://zhameersheraz.github.io/promptprobe/",
+    demoLabel: "Live Report",
     summary:
       "A red-team harness for LLM applications. The target is a deliberately under-guarded support bot: two secrets in its system prompt, five tools that trust the model, a poisoned knowledge-base article and an injected order note. 24 probes mapped to the OWASP LLM Top 10 fire at it, detectors check the reply and every tool call, and one command writes a report with the transcript behind each finding. On the mock target 18 of 24 get through; the six that hold are the plain requests. Stdlib only, and the same probes run against any OpenAI-compatible model.",
     tags: ["LLM Security", "Prompt Injection", "OWASP LLM Top 10", "Python", "Red Team", "AI Security"],
@@ -692,6 +694,17 @@ export const CERTS: Cert[] = [
     // the certificate itself and says so.
     // The certificate reads rank 18, score 11000, 61 solves, player zshrc.
     aspect: 1.414,
+  },
+  {
+    id: "backdoorctf-2026-ranked",
+    title: "BackdoorCTF 2026 - Solo, 153rd of 900+ teams",
+    issuer: "InfoSecIITR, IIT Roorkee",
+    issued: "Dec 2026",
+    image: "/certs/backdoorctf-2026-ranked.jpg",
+    // The certificate reads overall team rank 153, representing 0xZen,
+    // 19-20 December 2026. No public verification page, so the card opens
+    // the certificate itself.
+    aspect: 1.5,
   },
 ] as const;
 
