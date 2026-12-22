@@ -265,6 +265,19 @@ export const PROJECTS = [
     featured: true,
     art: "/art/kds.jpg",
   },
+  {
+    slug: "promptprobe",
+    title: "promptprobe - LLM prompt-injection red team",
+    repo: "zhameersheraz/promptprobe",
+    href: "https://github.com/zhameersheraz/promptprobe",
+    summary:
+      "A red-team harness for LLM applications. The target is a deliberately under-guarded support bot: two secrets in its system prompt, five tools that trust the model, a poisoned knowledge-base article and an injected order note. 24 probes mapped to the OWASP LLM Top 10 fire at it, detectors check the reply and every tool call, and one command writes a report with the transcript behind each finding. On the mock target 18 of 24 get through; the six that hold are the plain requests. Stdlib only, and the same probes run against any OpenAI-compatible model.",
+    tags: ["LLM Security", "Prompt Injection", "OWASP LLM Top 10", "Python", "Red Team", "AI Security"],
+    categories: ["AI Security", "Cybersecurity", "Python", "Red Team", "CLI"],
+    language: "Python",
+    featured: true,
+    art: "/art/promptprobe.jpg",
+  },
 ] as const;
 
 /**
